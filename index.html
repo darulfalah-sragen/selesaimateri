@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14532d">
   <meta name="description" content="Aplikasi input dan rekap materi ajar Ma'had Al Islam Darul Falah, Sragen">
-  <link rel="manifest" href="manifest.json?v=12">
-  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=12">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=12">
-  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=12">
-  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=12">
-  <link rel="apple-touch-icon" href="./favicon.png?v=12">
+  <link rel="manifest" href="manifest.json?v=13">
+  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=13">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=13">
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=13">
+  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=13">
+  <link rel="apple-touch-icon" href="./favicon.png?v=13">
   <title>Rekap Materi Ajar | Ma'had Al Islam Darul Falah</title>
   <style>
     :root {
@@ -628,11 +628,16 @@
   const MAPEL_KELAS_SHEET_NAME = 'pelajaran dan kelas';
   const SILABUS_SHEET_NAME = 'Silabus Lengkap';
   const REKAP_SHEET_NAME = 'Rekap Materi';
+  const FALLBACK_KELAS = [
+    '1 Tsanawi', '2 Tsanawi', '3 Tsanawi',
+    '1 Takhoshush', '2 Takhoshush', '3 Takhoshush',
+    '1 Aliyah', '2 Aliyah', '3 Aliyah'
+  ];
 
   const CACHE_KEYS = {
-    ust: 'darulfalah_ust_v6',
-    pkj: 'darulfalah_pkj_v6',
-    silabus: 'darulfalah_silabus_v6'
+    ust: 'darulfalah_ust_v7',
+    pkj: 'darulfalah_pkj_v7',
+    silabus: 'darulfalah_silabus_v7'
   };
 
   const landingScreen = document.getElementById('landingScreen');
@@ -698,16 +703,17 @@
       .trim();
   }
 
-  function isHeaderLike(val, kind) {
-    const v = String(val || '').trim().toLowerCase();
-    if (!v) return true;
-    if (kind === 'kelas') {
-      return /^(kelas|kelas\s*\/\s*tingkat|wali\s*kelas|nama\s*pelajaran|kode)$/i.test(v);
-    }
-    if (kind === 'mapel') {
-      return /^(mata\s*pelajaran|nama\s*pelajaran|pelajaran|mapel|kode|kelas)$/i.test(v);
-    }
-    return false;
+  function looksLikeKelas(val) {
+    const v = String(val || '').trim();
+    if (!v) return false;
+    if (/^(kelas|kelas\s*\/\s*tingkat|wali\s*kelas|nama\s*pelajaran|kode)$/i.test(v)) return false;
+    return /\b(tsanawi|takhoshush|takhashush|aliyah|iyah|a1|b1|a2|b2|3a|3b)\b/i.test(v) || /^(1|2|3|7|8|9|10|11|12)\s*[abc i]?\b/i.test(v);
+  }
+
+  function looksLikeMapel(val) {
+    const v = String(val || '').trim();
+    if (!v || looksLikeKelas(v)) return false;
+    return !/^(mata\s*pelajaran|nama\s*pelajaran|pelajaran|mapel|kode|kelas|wali\s*kelas)$/i.test(v);
   }
 
   function getKelasGabungan() {
@@ -789,7 +795,7 @@
       const timer = setTimeout(() => { cleanup(); reject(new Error('Waktu habis menghubungi Apps Script')); }, timeoutMs);
       function cleanup() { clearTimeout(timer); delete window[cb]; script.remove(); }
       window[cb] = (res) => { cleanup(); resolve(res); };
-      script.onerror = () => { cleanup(); reject(new Error('Gagal memuat skrip Apps Script (cek akses Anyone / deploy)')); };
+      script.onerror = () => { cleanup(); reject(new Error('Gagal memuat skrip Apps Script')); };
       const qs = new URLSearchParams({ ...params, callback: cb, _: Date.now() });
       script.src = baseUrl + '?' + qs.toString();
       document.head.appendChild(script);
@@ -828,16 +834,17 @@
   }
 
   function rebuildKelasAndMapelOptions() {
-    const silabusKelas = silabusRecords.map(r => r.kelas).filter(k => !isHeaderLike(k, 'kelas'));
-    const silabusMapel = silabusRecords.map(r => r.mapel).filter(m => !isHeaderLike(m, 'mapel'));
+    const silabusKelas = silabusRecords.map(r => r.kelas).filter(looksLikeKelas);
+    const silabusMapel = silabusRecords.map(r => r.mapel).filter(looksLikeMapel);
 
-    const cleanPkjKelas = pkjKelas.filter(k => !isHeaderLike(k, 'kelas'));
-    const cleanPkjMapel = pkjMapel.filter(m => !isHeaderLike(m, 'mapel'));
+    const cleanPkjKelas = pkjKelas.filter(looksLikeKelas);
+    const cleanPkjMapel = pkjMapel.filter(looksLikeMapel);
 
-    const allKelas = [...new Set([...cleanPkjKelas, ...silabusKelas])];
+    const kelasSource = [...new Set([...cleanPkjKelas, ...silabusKelas])];
+    const allKelas = kelasSource.length ? kelasSource : FALLBACK_KELAS;
     const allMapel = [...new Set([...cleanPkjMapel, ...silabusMapel])];
 
-    populateSelect(kelasSelect, allKelas, allKelas.length ? 'Pilih kelas / jenjang' : 'Kelas tidak ditemukan di sheet');
+    populateSelect(kelasSelect, allKelas, 'Pilih kelas / jenjang');
     populateSelect(mapelSelect, allMapel, allMapel.length ? 'Pilih mata pelajaran' : 'Pelajaran tidak ditemukan di sheet');
     filterAndPopulateSilabus();
   }
@@ -884,7 +891,6 @@
   function parseSilabusTableRows(rows) {
     const parsed = [];
     for (const cells of rows) {
-      const c0 = (cells[0] || '').trim();
       const c1 = (cells[1] || '').trim();
       const c2 = (cells[2] || '').trim();
       const c3 = (cells[3] || '').trim();
@@ -951,13 +957,12 @@
       if (Array.isArray(cachedUst) && cachedUst.length) dataUst = cachedUst;
       const cachedPkj = JSON.parse(localStorage.getItem(CACHE_KEYS.pkj) || 'null');
       if (cachedPkj) {
-        pkjKelas = cachedPkj.kelas || [];
-        pkjMapel = cachedPkj.pelajaran || [];
+        pkjKelas = (cachedPkj.kelas || []).filter(looksLikeKelas);
+        pkjMapel = (cachedPkj.pelajaran || []).filter(looksLikeMapel);
         rebuildKelasAndMapelOptions();
       }
     } catch (_) {}
 
-    // Sumber utama kelas & mapel: sheet "pelajaran dan kelas" (Kolom B = Nama Pelajaran, Kolom C = kelas)
     try {
       const urlPkj = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(MAPEL_KELAS_SHEET_NAME)}&_=${Date.now()}`;
       const resPkj = await fetch(urlPkj, { cache: 'no-store' });
@@ -967,9 +972,9 @@
         rows.forEach((cols, i) => {
           const b = (cols[1] || '').trim();
           const c = (cols[2] || '').trim();
-          if (i === 0 && (isHeaderLike(b, 'mapel') || isHeaderLike(c, 'kelas'))) return;
-          if (b && !isHeaderLike(b, 'mapel')) mapel.push(b);
-          if (c && !isHeaderLike(c, 'kelas')) kelas.push(c);
+          if (i === 0 && !looksLikeMapel(b) && !looksLikeKelas(c)) return;
+          if (looksLikeMapel(b)) mapel.push(b);
+          if (looksLikeKelas(c)) kelas.push(c);
         });
         pkjMapel = [...new Set(mapel)];
         pkjKelas = [...new Set(kelas)];
@@ -1198,7 +1203,7 @@
   async function submitWithFallback(payload) {
     try {
       return await jsonpRequest(payload, SCRIPT_URL, 15000);
-    } catch (jsonpErr) {
+    } catch (_) {
       const body = new URLSearchParams(payload);
       await fetch(SCRIPT_URL, {
         method: 'POST',
