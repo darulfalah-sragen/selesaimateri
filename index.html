@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14532d">
   <meta name="description" content="Aplikasi input dan rekap materi ajar Ma'had Al Islam Darul Falah, Sragen">
-  <link rel="manifest" href="manifest.json?v=15">
-  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=15">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=15">
-  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=15">
-  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=15">
-  <link rel="apple-touch-icon" href="./favicon.png?v=15">
+  <link rel="manifest" href="manifest.json?v=16">
+  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=16">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=16">
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=16">
+  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=16">
+  <link rel="apple-touch-icon" href="./favicon.png?v=16">
   <title>Rekap Materi Ajar | Ma'had Al Islam Darul Falah</title>
   <style>
     :root {
@@ -290,12 +290,7 @@
       flex-direction: column;
       gap: 10px;
     }
-    .photo-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .photo-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .btn-photo {
       border: 1px solid var(--green);
       background: #ecfdf3;
@@ -319,19 +314,8 @@
       font-size: 13px;
       cursor: pointer;
     }
-    .photo-preview-wrap {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      flex-wrap: wrap;
-    }
-    .photo-preview {
-      max-width: 240px;
-      max-height: 240px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      object-fit: cover;
-    }
+    .photo-preview-wrap { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+    .photo-preview { max-width: 240px; max-height: 240px; border-radius: 10px; border: 1px solid var(--line); object-fit: cover; }
 
     .autocomplete-wrap { position: relative; }
     .suggestions {
@@ -410,6 +394,25 @@
     table.rekap-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
     table.rekap-table th { background: #14532d; color: #fff; text-align: left; padding: 10px 11px; white-space: nowrap; }
     table.rekap-table td { padding: 9px 11px; border-bottom: 1px solid #e5ece5; vertical-align: top; }
+    tr.group-row td {
+      background: #e8f3ec;
+      color: var(--green);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 10px 12px;
+      border-top: 2px solid #b7d4c2;
+      border-bottom: 1.5px solid #b7d4c2;
+    }
+    .group-count {
+      margin-left: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--green2);
+      border: 1px solid #b7d4c2;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
     .badge-ok { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #dcfce7; color: #166534; font-weight: 700; font-size: 11.5px; }
     .badge-no { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #fef3c7; color: #92400e; font-weight: 700; font-size: 11.5px; }
 
@@ -636,8 +639,8 @@
     </section>
 
     <section class="panel hidden" id="sheetPanel">
-      <h2 style="font-size:19px;margin:0 0 6px">Rekapan Materi Ajar</h2>
-      <p class="intro">Menampilkan <b>No</b>, <b>Tanggal Laporan</b>, <b>Nama Guru</b>, <b>Kode</b>, <b>Mata Pelajaran</b>, <b>Kelas</b>, <b>Status</b>, dan <b>Materi yang belum disampaikan</b>.</p>
+      <h2 style="font-size:19px;margin:0 0 6px">Rekapan Materi Ajar (Terkelompok per Kelas)</h2>
+      <p class="intro">Laporan dikelompokkan otomatis sesuai <b>Kelas</b>. Menampilkan <b>No</b>, <b>Tanggal Laporan</b>, <b>Nama Guru</b>, <b>Kode</b>, <b>Mata Pelajaran</b>, <b>Kelas</b>, <b>Status</b>, dan <b>Materi yang belum disampaikan</b>.</p>
 
       <div class="rekap-toolbar">
         <div class="mode-group">
@@ -710,9 +713,9 @@
   ];
 
   const CACHE_KEYS = {
-    ust: 'darulfalah_ust_v10',
-    pkj: 'darulfalah_pkj_v10',
-    silabus: 'darulfalah_silabus_v10'
+    ust: 'darulfalah_ust_v11',
+    pkj: 'darulfalah_pkj_v11',
+    silabus: 'darulfalah_silabus_v11'
   };
 
   const landingScreen = document.getElementById('landingScreen');
@@ -974,20 +977,10 @@
 
     const labelInfo = [getKelasGabungan(), mapelSelect.value].filter(Boolean).join(' · ');
     if (matches.length) {
-      populateSelect(
-        materiSilabusSelect,
-        matches.map(r => r.materi),
-        `-- Pilih materi (${labelInfo}) --`,
-        true
-      );
+      populateSelect(materiSilabusSelect, matches.map(r => r.materi), `-- Pilih materi (${labelInfo}) --`, true);
       silabusHint.textContent = `${matches.length} materi ditemukan untuk ${labelInfo}.`;
     } else {
-      populateSelect(
-        materiSilabusSelect,
-        [],
-        `-- Tidak ada di silabus (${labelInfo || 'pilih Custom'}) --`,
-        true
-      );
+      populateSelect(materiSilabusSelect, [], `-- Tidak ada di silabus (${labelInfo || 'pilih Custom'}) --`, true);
       silabusHint.textContent = `Tidak ada baris silabus untuk "${labelInfo}". Silakan pilih Custom / Tulis Sendiri atau lampirkan foto.`;
     }
   }
@@ -996,10 +989,7 @@
     const dipilih = materiSilabusSelect.value.trim();
     const isCustom = dipilih === CUSTOM_VALUE;
     materiCustomWrap.classList.toggle('hidden', !isCustom);
-    if (isCustom) {
-      materiCustomTextarea.focus();
-      return;
-    }
+    if (isCustom) { materiCustomTextarea.focus(); return; }
     if (!dipilih) return;
     if (!materiBelumTextarea.value.trim()) materiBelumTextarea.value = dipilih;
     else if (!materiBelumTextarea.value.includes(dipilih)) materiBelumTextarea.value = `${dipilih}\n${materiBelumTextarea.value.trim()}`;
@@ -1019,10 +1009,8 @@
             else { width = Math.round((width * maxSide) / height); height = maxSide; }
           }
           const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
+          canvas.width = width; canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
           resolve(canvas.toDataURL('image/jpeg', quality));
         };
         img.src = reader.result;
@@ -1033,12 +1021,8 @@
 
   btnAmbilFoto.addEventListener('click', () => fotoBukuInput.click());
   btnHapusFoto.addEventListener('click', () => {
-    fotoBase64 = '';
-    fotoNama = '';
-    fotoBukuInput.value = '';
-    fotoPreview.src = '';
-    fotoPreviewWrap.classList.add('hidden');
-    btnHapusFoto.classList.add('hidden');
+    fotoBase64 = ''; fotoNama = ''; fotoBukuInput.value = ''; fotoPreview.src = '';
+    fotoPreviewWrap.classList.add('hidden'); btnHapusFoto.classList.add('hidden');
     fotoInfo.textContent = 'Belum ada foto terlampir (otomatis dikompresi).';
   });
 
@@ -1062,21 +1046,13 @@
   function parseSilabusTableRows(rows) {
     const parsed = [];
     for (const cells of rows) {
-      const c1 = (cells[1] || '').trim();
-      const c2 = (cells[2] || '').trim();
-      const c3 = (cells[3] || '').trim();
-      const c6 = (cells[6] || '').trim();
+      const c1 = (cells[1] || '').trim(), c2 = (cells[2] || '').trim(), c3 = (cells[3] || '').trim(), c6 = (cells[6] || '').trim();
       const joinedLower = cells.join(' ').toLowerCase();
       if (joinedLower.includes("silabus ma'had") || joinedLower.includes('konversi terstruktur')) continue;
       if (c2.toLowerCase() === 'mata pelajaran' && c3.toLowerCase() === 'kelas / tingkat') continue;
       if (!c2 && !c3) continue;
-
       const materi = c6 || cells.slice(4).filter(Boolean).join(' — ') || c2;
-      parsed.push({
-        kode: c1, mapel: c2, kelas: c3, materi,
-        raw: [c3, c2, materi].filter(Boolean).join(' — '),
-        kelasNorm: normalizeKey(c3), mapelNorm: normalizeKey(c2)
-      });
+      parsed.push({ kode: c1, mapel: c2, kelas: c3, materi, raw: [c3, c2, materi].filter(Boolean).join(' — '), kelasNorm: normalizeKey(c3), mapelNorm: normalizeKey(c2) });
     }
     return parsed;
   }
@@ -1176,7 +1152,7 @@
       namaGuru: pick(['namaguru', 'nama guru', 'nama ust/ah', 'nama']),
       kodeGuru: pick(['kodeguru', 'kode guru', 'kode']),
       mapel: pick(['matapelajaran', 'mata pelajaran', 'pelajaran']),
-      kelas: pick(['kelasjenjang', 'kelas / jenjang', 'kelas']),
+      kelas: pick(['kelasjenjang', 'kelas / jenjang', 'kelas']) || 'Tanpa Kelas',
       status: pick(['status', 'status materi']),
       belum: pick(['materiyangbelumdisampaikan', 'materi yang belum disampaikan', 'materibelumselesai', 'alasan'])
     };
@@ -1189,27 +1165,46 @@
     return rekapRows.filter(r => r.namaGuru.toLowerCase().includes(q) || r.kodeGuru.toLowerCase() === q);
   }
 
+  function getGroupedByKelas(rows) {
+    const map = new Map();
+    rows.forEach(r => {
+      const kelasKey = (r.kelas || 'Tanpa Kelas').trim();
+      if (!map.has(kelasKey)) map.set(kelasKey, []);
+      map.get(kelasKey).push(r);
+    });
+    return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0], 'id', { sensitivity: 'base' }));
+  }
+
   function renderRekapTable() {
     const filtered = getFilteredRekapRows();
-    rekapSummary.textContent = `Menampilkan ${filtered.length} dari ${rekapRows.length} laporan`;
+    const groups = getGroupedByKelas(filtered);
+    rekapSummary.textContent = `Menampilkan ${filtered.length} dari ${rekapRows.length} laporan · ${groups.length} kelompok kelas`;
     if (!filtered.length) {
       rekapTbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#647067;padding:18px">Tidak ada data rekapan.</td></tr>`;
       return;
     }
-    rekapTbody.innerHTML = filtered.map((r, i) => {
-      const isOk = r.status.toLowerCase() === 'selesai';
-      const badge = r.status ? (isOk ? '<span class="badge-ok">Selesai</span>' : `<span class="badge-no">${escapeHtml(r.status)}</span>`) : '-';
-      return `<tr>
-        <td>${i + 1}</td>
-        <td>${escapeHtml(r.tanggalLaporan || '-')}</td>
-        <td><b>${escapeHtml(r.namaGuru)}</b></td>
-        <td>${escapeHtml(r.kodeGuru)}</td>
-        <td>${escapeHtml(r.mapel)}</td>
-        <td>${escapeHtml(r.kelas)}</td>
-        <td>${badge}</td>
-        <td>${escapeHtml(r.belum || '-')}</td>
-      </tr>`;
-    }).join('');
+
+    let nomor = 0;
+    const html = [];
+    groups.forEach(([kelasName, rows]) => {
+      html.push(`<tr class="group-row"><td colspan="8">Kelas: ${escapeHtml(kelasName)} <span class="group-count">${rows.length} laporan</span></td></tr>`);
+      rows.forEach(r => {
+        nomor += 1;
+        const isOk = r.status.toLowerCase() === 'selesai';
+        const badge = r.status ? (isOk ? '<span class="badge-ok">Selesai</span>' : `<span class="badge-no">${escapeHtml(r.status)}</span>`) : '-';
+        html.push(`<tr>
+          <td>${nomor}</td>
+          <td>${escapeHtml(r.tanggalLaporan || '-')}</td>
+          <td><b>${escapeHtml(r.namaGuru)}</b></td>
+          <td>${escapeHtml(r.kodeGuru)}</td>
+          <td>${escapeHtml(r.mapel)}</td>
+          <td>${escapeHtml(r.kelas)}</td>
+          <td>${badge}</td>
+          <td>${escapeHtml(r.belum || '-')}</td>
+        </tr>`);
+      });
+    });
+    rekapTbody.innerHTML = html.join('');
   }
 
   async function loadRekapData() {
@@ -1258,13 +1253,22 @@
   document.getElementById('btnExportExcel').addEventListener('click', () => {
     const filtered = getFilteredRekapRows();
     if (!filtered.length) return alert('Tidak ada data untuk diekspor.');
-    const rowsHtml = filtered.map((r, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(r.tanggalLaporan)}</td><td>${escapeHtml(r.namaGuru)}</td><td>${escapeHtml(r.kodeGuru)}</td><td>${escapeHtml(r.mapel)}</td><td>${escapeHtml(r.kelas)}</td><td>${escapeHtml(r.status)}</td><td>${escapeHtml(r.belum)}</td></tr>`).join('');
+    const groups = getGroupedByKelas(filtered);
+    let nomor = 0;
+    const rowsHtml = groups.map(([kelasName, rows]) => {
+      const head = `<tr><td colspan="8"><b>Kelas: ${escapeHtml(kelasName)} (${rows.length} laporan)</b></td></tr>`;
+      const body = rows.map(r => {
+        nomor += 1;
+        return `<tr><td>${nomor}</td><td>${escapeHtml(r.tanggalLaporan)}</td><td>${escapeHtml(r.namaGuru)}</td><td>${escapeHtml(r.kodeGuru)}</td><td>${escapeHtml(r.mapel)}</td><td>${escapeHtml(r.kelas)}</td><td>${escapeHtml(r.status)}</td><td>${escapeHtml(r.belum)}</td></tr>`;
+      }).join('');
+      return head + body;
+    }).join('');
     const xls = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><table border="1"><thead><tr><th>No</th><th>Tanggal Laporan</th><th>Nama Guru</th><th>Kode</th><th>Mata Pelajaran</th><th>Kelas</th><th>Status</th><th>Materi yang belum disampaikan</th></tr></thead><tbody>${rowsHtml}</tbody></table></body></html>`;
     const blob = new Blob([xls], { type: 'application/vnd.ms-excel;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `rekap-materi-darulfalah-${new Date().toLocaleDateString('en-CA')}.xls`;
+    a.download = `rekap-materi-per-kelas-${new Date().toLocaleDateString('en-CA')}.xls`;
     document.body.appendChild(a); a.click(); a.remove();
     URL.revokeObjectURL(url);
   });
@@ -1296,8 +1300,7 @@
     function render(q) {
       const query = normalizeKode(q);
       if (query.length < 1) { boxEl.classList.add('hidden'); return; }
-      const startsWith = [];
-      const includesOnly = [];
+      const startsWith = [], includesOnly = [];
       for (const u of dataUst) {
         const kodeNorm = normalizeKode(u.kode);
         if (!kodeNorm) continue;
@@ -1370,14 +1373,8 @@
         headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
         body: new URLSearchParams(payload).toString()
       });
-      return {
-        success: true,
-        opaque: true,
-        sheetName: payload.targetSheet || REKAP_SHEET_NAME,
-        message: 'Laporan & foto terkirim ke Apps Script.'
-      };
+      return { success: true, opaque: true, sheetName: payload.targetSheet || REKAP_SHEET_NAME, message: 'Laporan & foto terkirim ke Apps Script.' };
     }
-
     try {
       return await jsonpRequest(payload, SCRIPT_URL, 15000);
     } catch (_) {
@@ -1387,12 +1384,7 @@
         headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
         body: new URLSearchParams(payload).toString()
       });
-      return {
-        success: true,
-        opaque: true,
-        sheetName: payload.targetSheet || REKAP_SHEET_NAME,
-        message: 'Terkirim ke Apps Script (mode fallback).'
-      };
+      return { success: true, opaque: true, sheetName: payload.targetSheet || REKAP_SHEET_NAME, message: 'Terkirim ke Apps Script (mode fallback).' };
     }
   }
 
@@ -1442,10 +1434,7 @@
     try {
       const result = await submitWithFallback(payload);
       if (!result || result.success !== true) throw new Error(result?.message || 'Gagal menyimpan.');
-      showMessage(
-        `Berhasil masuk ke sheet "${result.sheetName || REKAP_SHEET_NAME}"` + (result.row ? ` (Baris ${result.row})` : ''),
-        'ok'
-      );
+      showMessage(`Berhasil masuk ke sheet "${result.sheetName || REKAP_SHEET_NAME}"` + (result.row ? ` (Baris ${result.row})` : ''), 'ok');
       form.reset();
       setTimeout(loadRekapData, 1200);
     } catch (err) {
