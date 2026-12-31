@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14532d">
-  <meta name="description" content="Aplikasi input dan rekap materi ajar Ma'had Al Islam Darussalam Pengkok, Kedawung, Sragen">
-  <link rel="manifest" href="manifest.json?v=6">
-  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=6">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=6">
-  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=6">
-  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=6">
-  <link rel="apple-touch-icon" href="./favicon.png?v=6">
-  <title>Rekap Materi Ajar | Ma'had Al Islam Darussalam</title>
+  <meta name="description" content="Aplikasi input dan rekap materi ajar Ma'had Al Islam Darul Falah, Sragen">
+  <link rel="manifest" href="manifest.json?v=7">
+  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=7">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=7">
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=7">
+  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=7">
+  <link rel="apple-touch-icon" href="./favicon.png?v=7">
+  <title>Rekap Materi Ajar | Ma'had Al Islam Darul Falah</title>
   <style>
     :root {
       --green: #14532d;
@@ -265,6 +265,7 @@
       line-height: 1.35;
       margin-top: 2px;
     }
+    .mahad-address a { color: #dcfce7; text-decoration: underline; }
     .head-bottom {
       display: flex;
       align-items: flex-end;
@@ -321,9 +322,7 @@
       color: #17231a;
       min-height: 46px;
     }
-    .clearable-wrap input {
-      padding-right: 38px;
-    }
+    .clearable-wrap input { padding-right: 38px; }
     .clear-btn {
       position: absolute;
       right: 8px;
@@ -345,10 +344,7 @@
       padding: 0;
       z-index: 5;
     }
-    .clear-btn:hover {
-      background: rgba(220, 38, 38, 0.16);
-      color: #991b1b;
-    }
+    .clear-btn:hover { background: rgba(220, 38, 38, 0.16); color: #991b1b; }
     textarea { min-height: 88px; resize: vertical; }
     input:focus, select:focus, textarea:focus {
       outline: 3px solid #16a34a22;
@@ -568,11 +564,11 @@
 <section id="landingScreen" class="landing-screen" aria-label="Halaman Utama">
   <div class="landing-card">
     <div class="landing-logo-wrap">
-      <img src="LOGO.png" alt="Logo Ma'had Al Islam Darussalam" class="landing-logo">
+      <img src="LOGO.png" alt="Logo Ma'had Al Islam Darul Falah" class="landing-logo">
     </div>
-    <h1 class="landing-title">MA'HAD AL ISLAM<br>DARUSSALAM</h1>
-    <p class="landing-subtitle">Pengkok, Kedawung, Sragen, Jawa Tengah</p>
-    <a class="landing-badge" href="https://bit.ly/mahisda" target="_blank" rel="noopener">📍 Google Maps Ma'had (bit.ly/mahisda)</a>
+    <h1 class="landing-title">MA'HAD AL ISLAM<br>DARUL FALAH</h1>
+    <p class="landing-subtitle">Sragen, Jawa Tengah</p>
+    <a class="landing-badge" href="https://maps.app.goo.gl/Nk8qf8RN181rtQdMA?g_st=ac" target="_blank" rel="noopener">📍 Google Maps Ma'had Darul Falah</a>
 
     <div class="home-lookup-row">
       <div class="autocomplete-wrap clearable-wrap">
@@ -597,7 +593,7 @@
     </div>
 
     <div class="landing-footer-actions">
-      <a class="btn-pill btn-admin" href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">🔒 Buka Sheets</a>
+      <a class="btn-pill btn-admin" href="https://docs.google.com/spreadsheets/d/1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0/edit?gid=1994062551#gid=1994062551" target="_blank" rel="noopener">🔒 Buka Sheets</a>
       <button type="button" class="btn-pill btn-install" id="btnInstallApp">📲 Install Android</button>
       <button type="button" class="btn-pill btn-wa" id="btnShareWa">💬 Share WhatsApp</button>
     </div>
@@ -614,8 +610,11 @@
           <img src="LOGO.png" alt="Logo" class="head-logo">
         </div>
         <div class="head-info">
-          <div class="mahad-name">MA'HAD AL ISLAM DARUSSALAM</div>
-          <div class="mahad-address">Pengkok, Kedawung, Sragen, Jawa Tengah</div>
+          <div class="mahad-name">MA'HAD AL ISLAM DARUL FALAH</div>
+          <div class="mahad-address">
+            Sragen, Jawa Tengah ·
+            <a href="https://maps.app.goo.gl/Nk8qf8RN181rtQdMA?g_st=ac" target="_blank" rel="noopener">Lokasi Google Maps</a>
+          </div>
         </div>
       </div>
       <div class="head-bottom">
@@ -635,7 +634,7 @@
     </div>
 
     <section class="panel" id="inputPanel">
-      <p class="intro">Isi laporan setelah KBM. Pilihan <b>Nama</b> & <b>Kode</b> dari sheet <b>Nama Ust/ah</b>, sedangkan <b>Pelajaran</b>, <b>Kelas</b>, dan <b>Jam Pelajaran</b> dari sheet <b>pelajaran dan kelas</b>.</p>
+      <p class="intro">Isi laporan setelah KBM. Pilihan <b>Nama</b> &amp; <b>Kode</b> dari sheet <b>Nama Ust/ah</b>, <b>Pelajaran</b>, <b>Kelas</b>, dan <b>Jam Pelajaran</b> dari sheet <b>pelajaran dan kelas</b>, serta pilihan <b>Materi Silabus (1 Tahun)</b> dari sheet silabus.</p>
       <form id="materiForm" autocomplete="off">
         <div class="grid">
           <div class="field">
@@ -661,7 +660,7 @@
                 </div>
               </div>
             </div>
-            <span class="hint" id="guruHint">Memuat data nama (kolom B) & kode (kolom C) dari sheet Nama Ust/ah…</span>
+            <span class="hint" id="guruHint">Memuat data nama (kolom B) &amp; kode (kolom C) dari sheet Nama Ust/ah…</span>
           </div>
 
           <div class="field">
@@ -698,8 +697,16 @@
           </div>
 
           <div class="field wide">
+            <label for="materiSilabus">Materi yang Seharusnya Disampaikan (Silabus 1 Tahun)</label>
+            <select id="materiSilabus" name="materiSilabus">
+              <option value="">-- Memuat daftar silabus 1 tahun… --</option>
+            </select>
+            <span class="hint" id="silabusHint">Memuat data dari sheet silabus (gid=657401695). Memilih item akan mengisi kolom Bab / Materi di bawah.</span>
+          </div>
+
+          <div class="field wide">
             <label for="materi">Bab / Materi yang Diajarkan *</label>
-            <textarea id="materi" name="babMateri" placeholder="Tuliskan bab atau materi yang diajarkan" required></textarea>
+            <textarea id="materi" name="babMateri" placeholder="Tuliskan bab atau materi yang diajarkan (bisa dipilih dari silabus di atas)" required></textarea>
           </div>
           <div class="field wide hidden" id="alasanWrap">
             <label for="alasan">Alasan Materi Tidak Selesai *</label>
@@ -722,7 +729,9 @@
       </form>
       <div class="linkbox">
         Database Google Sheets:
-        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">Buka Spreadsheet Rekap Materi Ajar</a>
+        <a href="https://docs.google.com/spreadsheets/d/1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0/edit?gid=1994062551#gid=1994062551" target="_blank" rel="noopener">Buka Spreadsheet Rekap Materi Ajar Darul Falah</a>
+        ·
+        <a href="https://docs.google.com/spreadsheets/d/1LST0Et__MaFEgTMeXWT8XC16hYJAdsN0gPZqyWIGKAI/edit?gid=657401695#gid=657401695" target="_blank" rel="noopener">Silabus 1 Tahun</a>
       </div>
     </section>
 
@@ -752,7 +761,7 @@
 
       <div class="rekap-meta">
         <span id="rekapSummary">Memuat data rekapan…</span>
-        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">Buka di Google Sheets ↗</a>
+        <a href="https://docs.google.com/spreadsheets/d/1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0/edit?gid=1994062551#gid=1994062551" target="_blank" rel="noopener">Buka di Google Sheets ↗</a>
       </div>
 
       <div class="table-wrap">
@@ -776,12 +785,20 @@
     </section>
   </main>
 
-  <footer>Ma'had Al Islam Darussalam · Pengkok, Kedawung, Sragen, Jawa Tengah</footer>
+  <footer>
+    Ma'had Al Islam Darul Falah · Sragen, Jawa Tengah ·
+    <a href="https://maps.app.goo.gl/Nk8qf8RN181rtQdMA?g_st=ac" target="_blank" rel="noopener" style="color:inherit">Google Maps</a>
+  </footer>
 </div>
 
 <script>
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxyss2nUHlVPItPQNPHyu5VcH8U4DY0qQDb2htjwgMc-2ymsb49iBdiHJrXSDlUGZX8/exec';
-  const SHEET_ID = '1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU';
+  const SHEET_ID = '1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0';
+  const SHEET_GID = '1994062551';
+  const SILABUS_SHEET_ID = '1LST0Et__MaFEgTMeXWT8XC16hYJAdsN0gPZqyWIGKAI';
+  const SILABUS_GID = '657401695';
+  const MAPS_URL = 'https://maps.app.goo.gl/Nk8qf8RN181rtQdMA?g_st=ac';
+
   const NAMA_SHEET_NAME = 'Nama Ust/ah';
   const MAPEL_KELAS_SHEET_NAME = 'pelajaran dan kelas';
   const INPUT_SHEET_NAME = 'Input Materi';
@@ -806,9 +823,12 @@
   const kelasSelect = document.getElementById('kelas');
   const mapelSelect = document.getElementById('mapel');
   const jamSelect = document.getElementById('jam');
+  const materiSilabusSelect = document.getElementById('materiSilabus');
+  const materiTextarea = document.getElementById('materi');
   const kelasHint = document.getElementById('kelasHint');
   const mapelHint = document.getElementById('mapelHint');
   const jamHint = document.getElementById('jamHint');
+  const silabusHint = document.getElementById('silabusHint');
 
   const statusSelect = document.getElementById('statusMateri');
   const alasanWrap = document.getElementById('alasanWrap');
@@ -832,6 +852,16 @@
 
   document.getElementById('tanggal').value = new Date().toLocaleDateString('en-CA');
 
+  materiSilabusSelect.addEventListener('change', () => {
+    const dipilih = materiSilabusSelect.value.trim();
+    if (!dipilih) return;
+    if (!materiTextarea.value.trim()) {
+      materiTextarea.value = dipilih;
+    } else if (!materiTextarea.value.includes(dipilih)) {
+      materiTextarea.value = `${dipilih}\n${materiTextarea.value.trim()}`;
+    }
+  });
+
   function syncClearButtons() {
     document.querySelectorAll('.clear-btn').forEach(btn => {
       const targetId = btn.getAttribute('data-clear-for');
@@ -840,10 +870,9 @@
       const hasVal = input.value.trim().length > 0;
       btn.classList.toggle('hidden', !hasVal);
 
-      const hasLabel = !!input.closest('.clearable-wrap')?.querySelector('label');
-      if (hasLabel) {
-        const label = input.closest('.clearable-wrap').querySelector('label');
-        const labelHeight = label ? label.offsetHeight + 4 : 18;
+      const label = input.closest('.clearable-wrap')?.querySelector('label');
+      if (label) {
+        const labelHeight = label.offsetHeight + 4;
         const inputHeight = input.offsetHeight || 46;
         btn.style.top = (labelHeight + inputHeight / 2) + 'px';
       } else {
@@ -937,13 +966,13 @@
     }
   });
   document.getElementById('btnShareWa').addEventListener('click', () => {
-    const text = encodeURIComponent("Rekap Materi Ajar - Ma'had Al Islam Darussalam:\n" + location.href);
+    const text = encodeURIComponent("Rekap Materi Ajar - Ma'had Al Islam Darul Falah:\n" + location.href + "\nMaps: " + MAPS_URL);
     window.open('https://wa.me/?text=' + text, '_blank', 'noopener');
   });
 
   function jsonpRequest(params) {
     return new Promise((resolve, reject) => {
-      const cb = 'darussalamCb_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+      const cb = 'darulfalahCb_' + Date.now() + '_' + Math.random().toString(36).slice(2);
       const script = document.createElement('script');
       const timer = setTimeout(() => { cleanup(); reject(new Error('Timeout')); }, 12000);
       function cleanup() { clearTimeout(timer); delete window[cb]; script.remove(); }
@@ -1001,10 +1030,56 @@
     }
   }
 
+  async function loadSilabusTahunan() {
+    try {
+      const cached = JSON.parse(localStorage.getItem('darulfalah_silabus_v1') || '[]');
+      if (Array.isArray(cached) && cached.length) {
+        populateSelect(materiSilabusSelect, cached, '-- Pilih materi silabus (1 tahun) --');
+        silabusHint.textContent = `${cached.length} item silabus (cache) · memperbarui…`;
+      }
+    } catch (_) {}
+
+    try {
+      const gvizUrl = `https://docs.google.com/spreadsheets/d/${SILABUS_SHEET_ID}/gviz/tq?tqx=out:json&gid=${SILABUS_GID}&_=${Date.now()}`;
+      const res = await fetch(gvizUrl, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const raw = await res.text();
+      const json = JSON.parse(raw.substring(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+      const cols = (json.table?.cols || []).map(c => (c.label || '').trim());
+      const rows = json.table?.rows || [];
+
+      const items = rows
+        .map((r, idx) => {
+          const vals = (r.c || []).map(cell => (cell && cell.v !== null && cell.v !== undefined ? String(cell.v).trim() : '')).filter(Boolean);
+          if (!vals.length) return null;
+          const joined = vals.join(' — ');
+          if (idx === 0 && cols.length && joined.toLowerCase() === cols.join(' — ').toLowerCase()) return null;
+          return joined;
+        })
+        .filter(Boolean);
+
+      const uniqueItems = [...new Set(items)];
+      if (uniqueItems.length) {
+        localStorage.setItem('darulfalah_silabus_v1', JSON.stringify(uniqueItems));
+        populateSelect(materiSilabusSelect, uniqueItems, '-- Pilih materi silabus (1 tahun) --');
+        silabusHint.textContent = `${uniqueItems.length} item silabus 1 tahun siap dipilih.`;
+      } else {
+        populateSelect(materiSilabusSelect, [], '-- Silabus kosong / isi manual di bawah --');
+        silabusHint.textContent = 'Tidak ada baris silabus terbaca; Anda tetap bisa mengisi Bab / Materi secara manual.';
+      }
+    } catch (_) {
+      const cached = JSON.parse(localStorage.getItem('darulfalah_silabus_v1') || '[]');
+      if (!cached.length) {
+        populateSelect(materiSilabusSelect, [], '-- Silabus tidak dapat dimuat (isi manual) --');
+        silabusHint.textContent = 'Cek izin akses (Anyone with the link can view) pada sheet silabus.';
+      }
+    }
+  }
+
   function applyMasterData(meta) {
     if (Array.isArray(meta.ustadz) && meta.ustadz.length) {
       dataUst = meta.ustadz;
-      localStorage.setItem('darussalam_ust_bc_v1', JSON.stringify(dataUst));
+      localStorage.setItem('darulfalah_ust_bc_v1', JSON.stringify(dataUst));
       guruHint.textContent = `Tersedia ${dataUst.length} Ust/ah dari "${NAMA_SHEET_NAME}".`;
       landingStatus.textContent = `Sinkronisasi: ${dataUst.length} Ust/ah siap.`;
     }
@@ -1018,7 +1093,7 @@
     const jamFinal = Array.isArray(meta.jam) ? [...new Set(meta.jam)] : [];
 
     if (pelajaranFinal.length || kelasFinal.length || jamFinal.length) {
-      localStorage.setItem('darussalam_pkj_v1', JSON.stringify({
+      localStorage.setItem('darulfalah_pkj_v1', JSON.stringify({
         pelajaran: pelajaranFinal,
         kelas: kelasFinal,
         jam: jamFinal
@@ -1038,12 +1113,12 @@
 
   async function loadAllMasterData() {
     try {
-      const cachedUst = JSON.parse(localStorage.getItem('darussalam_ust_bc_v1') || '[]');
+      const cachedUst = JSON.parse(localStorage.getItem('darulfalah_ust_bc_v1') || '[]');
       if (Array.isArray(cachedUst) && cachedUst.length) {
         dataUst = cachedUst;
         landingStatus.textContent = `Sinkronisasi: ${dataUst.length} Ust/ah (cache) · memperbarui…`;
       }
-      const cachedPkj = JSON.parse(localStorage.getItem('darussalam_pkj_v1') || 'null');
+      const cachedPkj = JSON.parse(localStorage.getItem('darulfalah_pkj_v1') || 'null');
       if (cachedPkj) applyMasterData(cachedPkj);
       else populateSelect(kelasSelect, FALLBACK_KELAS, 'Pilih kelas / jenjang');
     } catch (_) {
@@ -1053,7 +1128,7 @@
     let synced = false;
 
     try {
-      const meta = await jsonpRequest({ action: 'meta' });
+      const meta = await jsonpRequest({ action: 'meta', sheetId: SHEET_ID, gid: SHEET_GID });
       if (meta && meta.success) {
         applyMasterData(meta);
         synced = true;
@@ -1074,7 +1149,7 @@
           }).filter(Boolean);
           if (list.length) {
             dataUst = list;
-            localStorage.setItem('darussalam_ust_bc_v1', JSON.stringify(dataUst));
+            localStorage.setItem('darulfalah_ust_bc_v1', JSON.stringify(dataUst));
             guruHint.textContent = `Tersedia ${dataUst.length} Ust/ah dari "${NAMA_SHEET_NAME}".`;
             landingStatus.textContent = `Sinkronisasi: ${dataUst.length} Ust/ah siap.`;
             synced = true;
@@ -1109,10 +1184,10 @@
 
   function escapeHtml(str) {
     return String(str || '')
-      .replace(/&/g, '&')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
-      .replace(/"/g, '"');
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
   function isUuidLike(v) {
@@ -1228,7 +1303,7 @@
   async function loadRekapData() {
     rekapSummary.textContent = 'Memuat data rekapan…';
     try {
-      const res = await jsonpRequest({ action: 'rekap' });
+      const res = await jsonpRequest({ action: 'rekap', sheetId: SHEET_ID, gid: SHEET_GID });
       if (res && res.success && Array.isArray(res.rows)) {
         rekapRows = res.rows.map(normalizeRekapRow).reverse();
         renderRekapTable();
@@ -1298,7 +1373,7 @@
             xmlns="http://www.w3.org/TR/REC-html40">
       <head><meta charset="utf-8"></head>
       <body>
-        <h3>Rekap Materi Ajar - Ma'had Al Islam Darussalam</h3>
+        <h3>Rekap Materi Ajar - Ma'had Al Islam Darul Falah</h3>
         <p>Filter: ${escapeHtml(filterName)}</p>
         <table border="1">
           <thead>
@@ -1318,7 +1393,7 @@
     const a = document.createElement('a');
     const safeSlug = filterName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     a.href = url;
-    a.download = `rekap-materi-${safeSlug || 'semua'}-${new Date().toLocaleDateString('en-CA')}.xls`;
+    a.download = `rekap-materi-darulfalah-${safeSlug || 'semua'}-${new Date().toLocaleDateString('en-CA')}.xls`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1491,6 +1566,7 @@
   form.addEventListener('reset', () => {
     setTimeout(() => {
       document.getElementById('tanggal').value = new Date().toLocaleDateString('en-CA');
+      materiSilabusSelect.value = '';
       updateStatusFields();
       guruSuggestions.classList.add('hidden');
       kodeSuggestions.classList.add('hidden');
@@ -1500,7 +1576,7 @@
   });
 
   function sendToAppsScript(data) {
-    return jsonpRequest({ ...data, action: 'submit' });
+    return jsonpRequest({ ...data, action: 'submit', sheetId: SHEET_ID, gid: SHEET_GID });
   }
 
   form.addEventListener('submit', async (e) => {
@@ -1521,6 +1597,7 @@
       kelasJenjang: form.elements.kelasJenjang.value.trim(),
       mataPelajaran: form.elements.mataPelajaran.value.trim(),
       jamPelajaran: form.elements.jamPelajaran.value.trim(),
+      materiSilabus: form.elements.materiSilabus.value.trim(),
       babMateri: form.elements.babMateri.value.trim(),
       status: form.elements.status.value,
       alasan: form.elements.alasan.value.trim(),
@@ -1552,6 +1629,7 @@
   window.addEventListener('resize', syncClearButtons);
   syncClearButtons();
   loadAllMasterData();
+  loadSilabusTahunan();
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW gagal:', err)));
