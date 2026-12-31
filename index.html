@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14532d">
   <meta name="description" content="Aplikasi input dan rekap materi ajar Ma'had Al Islam Darul Falah, Sragen">
-  <link rel="manifest" href="manifest.json?v=8">
-  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=8">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=8">
-  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=8">
-  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=8">
-  <link rel="apple-touch-icon" href="./favicon.png?v=8">
+  <link rel="manifest" href="manifest.json?v=10">
+  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=10">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=10">
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=10">
+  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=10">
+  <link rel="apple-touch-icon" href="./favicon.png?v=10">
   <title>Rekap Materi Ajar | Ma'had Al Islam Darul Falah</title>
   <style>
     :root {
@@ -593,7 +593,7 @@
     </div>
 
     <div class="landing-footer-actions">
-      <a class="btn-pill btn-admin" href="https://docs.google.com/spreadsheets/d/1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0/edit?gid=1994062551#gid=1994062551" target="_blank" rel="noopener">🔒 Buka Sheets</a>
+      <a class="btn-pill btn-admin" href="https://docs.google.com/spreadsheets/d/1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0/edit?pli=1&gid=1880272606#gid=1880272606" target="_blank" rel="noopener">🔒 Buka Sheets</a>
       <button type="button" class="btn-pill btn-install" id="btnInstallApp">📲 Install Android</button>
       <button type="button" class="btn-pill btn-wa" id="btnShareWa">💬 Share WhatsApp</button>
     </div>
@@ -634,7 +634,7 @@
     </div>
 
     <section class="panel" id="inputPanel">
-      <p class="intro">Isi laporan setelah KBM. Pilihan <b>Nama</b> &amp; <b>Kode</b> dari database Ust/ah, <b>Pelajaran</b>, <b>Kelas</b>, dan <b>Jam Pelajaran</b> dari sheet <b>pelajaran dan kelas</b>, serta pilihan <b>Materi Silabus (1 Tahun)</b> dari sheet silabus.</p>
+      <p class="intro">Isi laporan setelah KBM. Pilihan <b>Nama</b> &amp; <b>Kode</b>, <b>Kelas</b>, <b>Pelajaran</b>, dan <b>Jam Pelajaran</b> tersinkronisasi dari database Darul Falah, serta pilihan <b>Materi Silabus (1 Tahun)</b> terpilah otomatis sesuai kelas &amp; pelajaran.</p>
       <form id="materiForm" autocomplete="off">
         <div class="grid">
           <div class="field">
@@ -660,7 +660,7 @@
                 </div>
               </div>
             </div>
-            <span class="hint" id="guruHint">Memuat data nama &amp; kode dari database Ust/ah…</span>
+            <span class="hint" id="guruHint">Memuat data nama &amp; kode dari database Darul Falah…</span>
           </div>
 
           <div class="field">
@@ -668,7 +668,7 @@
             <select id="kelas" name="kelasJenjang" required>
               <option value="">Pilih kelas / jenjang</option>
             </select>
-            <span class="hint" id="kelasHint">Memuat daftar kelas dari sheet "pelajaran dan kelas"…</span>
+            <span class="hint" id="kelasHint">Memuat daftar kelas dari database…</span>
           </div>
 
           <div class="field">
@@ -676,7 +676,7 @@
             <select id="mapel" name="mataPelajaran" required>
               <option value="">Pilih mata pelajaran</option>
             </select>
-            <span class="hint" id="mapelHint">Memuat daftar pelajaran dari sheet "pelajaran dan kelas"…</span>
+            <span class="hint" id="mapelHint">Memuat daftar pelajaran dari database…</span>
           </div>
 
           <div class="field">
@@ -684,7 +684,7 @@
             <select id="jam" name="jamPelajaran" required>
               <option value="">Pilih jam pelajaran</option>
             </select>
-            <span class="hint" id="jamHint">Memuat daftar jam pelajaran dari sheet "pelajaran dan kelas"…</span>
+            <span class="hint" id="jamHint">Memuat daftar jam pelajaran dari database…</span>
           </div>
 
           <div class="field">
@@ -701,7 +701,7 @@
             <select id="materiSilabus" name="materiSilabus">
               <option value="">-- Memuat daftar silabus 1 tahun… --</option>
             </select>
-            <span class="hint" id="silabusHint">Memuat data dari sheet silabus (gid=657401695). Memilih item akan mengisi kolom Bab / Materi di bawah.</span>
+            <span class="hint" id="silabusHint">Terpilah otomatis berdasarkan Kelas &amp; Mata Pelajaran. Memilih item akan mengisi Bab / Materi di bawah.</span>
           </div>
 
           <div class="field wide">
@@ -729,7 +729,7 @@
       </form>
       <div class="linkbox">
         Database Google Sheets:
-        <a href="https://docs.google.com/spreadsheets/d/1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0/edit?gid=1994062551#gid=1994062551" target="_blank" rel="noopener">Buka Spreadsheet Rekap Materi Ajar Darul Falah</a>
+        <a href="https://docs.google.com/spreadsheets/d/1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0/edit?pli=1&gid=1880272606#gid=1880272606" target="_blank" rel="noopener">Buka Spreadsheet Rekap Materi Ajar Darul Falah</a>
         ·
         <a href="https://docs.google.com/spreadsheets/d/1LST0Et__MaFEgTMeXWT8XC16hYJAdsN0gPZqyWIGKAI/edit?gid=657401695#gid=657401695" target="_blank" rel="noopener">Silabus 1 Tahun</a>
       </div>
@@ -737,7 +737,7 @@
 
     <section class="panel hidden" id="sheetPanel">
       <h2 style="font-size:19px;margin:0 0 6px">Rekapan Materi Ajar</h2>
-      <p class="intro">Menampilkan <b>No</b>, <b>Nama Guru</b>, <b>Kode</b>, <b>Mata Pelajaran</b>, <b>Kelas</b>, <b>Status</b>, dan <b>Materi Belum Selesai</b> dari sheet <b>Input Materi</b>.</p>
+      <p class="intro">Menampilkan <b>No</b>, <b>Nama Guru</b>, <b>Kode</b>, <b>Mata Pelajaran</b>, <b>Kelas</b>, <b>Status</b>, dan <b>Materi Belum Selesai</b> dari hasil rekapan.</p>
 
       <div class="rekap-toolbar">
         <div class="mode-group" role="group" aria-label="Mode tampilan rekapan">
@@ -761,7 +761,7 @@
 
       <div class="rekap-meta">
         <span id="rekapSummary">Memuat data rekapan…</span>
-        <a href="https://docs.google.com/spreadsheets/d/1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0/edit?gid=1994062551#gid=1994062551" target="_blank" rel="noopener">Buka di Google Sheets ↗</a>
+        <a href="https://docs.google.com/spreadsheets/d/1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0/edit?pli=1&gid=1880272606#gid=1880272606" target="_blank" rel="noopener">Buka di Google Sheets ↗</a>
       </div>
 
       <div class="table-wrap">
@@ -792,10 +792,9 @@
 </div>
 
 <script>
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxyss2nUHlVPItPQNPHyu5VcH8U4DY0qQDb2htjwgMc-2ymsb49iBdiHJrXSDlUGZX8/exec';
-  const UST_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxjkvr6oUbWBVimP8M9j7bq5FxZCH2eYsD4sKl794BzXiXSHz1slHS3hYr76x4MqbK0/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxjkvr6oUbWBVimP8M9j7bq5FxZCH2eYsD4sKl794BzXiXSHz1slHS3hYr76x4MqbK0/exec';
   const SHEET_ID = '1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0';
-  const SHEET_GID = '1994062551';
+  const SHEET_GID = '1880272606';
   const SILABUS_SHEET_ID = '1LST0Et__MaFEgTMeXWT8XC16hYJAdsN0gPZqyWIGKAI';
   const SILABUS_GID = '657401695';
   const MAPS_URL = 'https://maps.app.goo.gl/Nk8qf8RN181rtQdMA?g_st=ac';
@@ -806,9 +805,9 @@
   const FALLBACK_KELAS = ['7a', '7i', '8', '9a', '9i', '10', '11', '12'];
 
   const CACHE_KEYS = {
-    ust: 'darulfalah_ust_bc_v2',
-    pkj: 'darulfalah_pkj_v2',
-    silabus: 'darulfalah_silabus_v2'
+    ust: 'darulfalah_ust_bc_v4',
+    pkj: 'darulfalah_pkj_v4',
+    silabus: 'darulfalah_silabus_v4'
   };
 
   [
@@ -816,8 +815,14 @@
     'darussalam_pkj_v1',
     'darussalam_rekap_materi_v1',
     'darulfalah_ust_bc_v1',
+    'darulfalah_ust_bc_v2',
+    'darulfalah_ust_bc_v3',
     'darulfalah_pkj_v1',
-    'darulfalah_silabus_v1'
+    'darulfalah_pkj_v2',
+    'darulfalah_pkj_v3',
+    'darulfalah_silabus_v1',
+    'darulfalah_silabus_v2',
+    'darulfalah_silabus_v3'
   ].forEach(k => localStorage.removeItem(k));
 
   const landingScreen = document.getElementById('landingScreen');
@@ -862,6 +867,7 @@
   const rekapTbody = document.getElementById('rekapTbody');
 
   let dataUst = [];
+  let silabusRecords = [];
   let rekapRows = [];
   let rekapMode = 'all';
   let deferredPrompt = null;
@@ -1058,12 +1064,53 @@
     }
   }
 
+  function normalizeKey(s) {
+    return String(s || '')
+      .toLowerCase()
+      .replace(/^(kelas|jenjang|mapel|mata\s*pelajaran)\s*[:\-]?\s*/i, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function detectSilabusColumns(cols) {
+    const labels = (cols || []).map(c => String(c.label || '').trim().toLowerCase());
+    let idxKelas = labels.findIndex(l => /kelas|jenjang|tingkat|rombel/.test(l));
+    let idxMapel = labels.findIndex(l => /mapel|pelajaran|kitab|bidang/.test(l));
+    let idxMateri = labels.findIndex(l => /materi|silabus|bab|pokok|bahasan|topik|kompetensi|kd|tp/.test(l));
+    if (idxKelas === -1) idxKelas = 0;
+    if (idxMapel === -1) idxMapel = 1;
+    if (idxMateri === -1) idxMateri = Math.max(2, labels.length - 1);
+    return { idxKelas, idxMapel, idxMateri };
+  }
+
+  function filterAndPopulateSilabus() {
+    const kelasVal = normalizeKey(kelasSelect.value);
+    const mapelVal = normalizeKey(mapelSelect.value);
+    if (!silabusRecords.length) {
+      populateSelect(materiSilabusSelect, [], '-- Silabus kosong / isi manual --');
+      return;
+    }
+    const matches = silabusRecords.filter(r => {
+      const okKelas = !kelasVal || r.kelasNorm === kelasVal || r.kelasNorm.includes(kelasVal) || kelasVal.includes(r.kelasNorm);
+      const okMapel = !mapelVal || r.mapelNorm === mapelVal || r.mapelNorm.includes(mapelVal) || mapelVal.includes(r.mapelNorm);
+      return okKelas && okMapel;
+    });
+    const labelInfo = [kelasSelect.value, mapelSelect.value].filter(Boolean).join(' · ');
+    if (matches.length) {
+      populateSelect(materiSilabusSelect, matches.map(r => r.materi), labelInfo ? `-- Pilih materi (${labelInfo}) --` : '-- Pilih materi silabus (1 tahun) --');
+      silabusHint.textContent = `${matches.length} materi cocok untuk ${labelInfo || 'semua kelas & mapel'}.`;
+    } else {
+      populateSelect(materiSilabusSelect, silabusRecords.map(r => r.raw), '-- Tidak ada padanan persis; pilih dari semua silabus --');
+      silabusHint.textContent = `Belum ada baris silabus yang cocok dengan "${labelInfo}".`;
+    }
+  }
+
   async function loadSilabusTahunan() {
     try {
       const cached = JSON.parse(localStorage.getItem(CACHE_KEYS.silabus) || '[]');
       if (Array.isArray(cached) && cached.length) {
-        populateSelect(materiSilabusSelect, cached, '-- Pilih materi silabus (1 tahun) --');
-        silabusHint.textContent = `${cached.length} item silabus (cache) · memperbarui…`;
+        silabusRecords = cached;
+        filterAndPopulateSilabus();
       }
     } catch (_) {}
 
@@ -1073,33 +1120,38 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const raw = await res.text();
       const json = JSON.parse(raw.substring(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
-      const cols = (json.table?.cols || []).map(c => (c.label || '').trim());
+      const cols = json.table?.cols || [];
       const rows = json.table?.rows || [];
+      const { idxKelas, idxMapel, idxMateri } = detectSilabusColumns(cols);
+      const headerLabels = cols.map(c => String(c.label || '').trim().toLowerCase());
 
-      const items = rows
-        .map((r, idx) => {
-          const vals = (r.c || []).map(cell => (cell && cell.v !== null && cell.v !== undefined ? String(cell.v).trim() : '')).filter(Boolean);
-          if (!vals.length) return null;
-          const joined = vals.join(' — ');
-          if (idx === 0 && cols.length && joined.toLowerCase() === cols.join(' — ').toLowerCase()) return null;
-          return joined;
-        })
-        .filter(Boolean);
+      const parsed = rows.map((r, idx) => {
+        const cells = (r.c || []).map(c => (c && c.v !== null && c.v !== undefined ? String(c.v).trim() : ''));
+        if (!cells.some(Boolean)) return null;
+        if (idx === 0 && headerLabels.length && cells.map(x => x.toLowerCase()).join('|') === headerLabels.join('|')) return null;
+        const kelas = cells[idxKelas] || '';
+        const mapel = cells[idxMapel] || '';
+        const materi = cells[idxMateri] || cells.filter(Boolean).join(' — ');
+        return {
+          kelas,
+          mapel,
+          materi,
+          raw: [kelas, mapel, materi].filter(Boolean).join(' — '),
+          kelasNorm: normalizeKey(kelas),
+          mapelNorm: normalizeKey(mapel)
+        };
+      }).filter(Boolean);
 
-      const uniqueItems = [...new Set(items)];
-      if (uniqueItems.length) {
-        localStorage.setItem(CACHE_KEYS.silabus, JSON.stringify(uniqueItems));
-        populateSelect(materiSilabusSelect, uniqueItems, '-- Pilih materi silabus (1 tahun) --');
-        silabusHint.textContent = `${uniqueItems.length} item silabus 1 tahun siap dipilih.`;
+      if (parsed.length) {
+        silabusRecords = parsed;
+        localStorage.setItem(CACHE_KEYS.silabus, JSON.stringify(silabusRecords));
+        filterAndPopulateSilabus();
       } else {
         populateSelect(materiSilabusSelect, [], '-- Silabus kosong / isi manual di bawah --');
-        silabusHint.textContent = 'Tidak ada baris silabus terbaca; Anda tetap bisa mengisi Bab / Materi secara manual.';
       }
     } catch (_) {
-      const cached = JSON.parse(localStorage.getItem(CACHE_KEYS.silabus) || '[]');
-      if (!cached.length) {
+      if (!silabusRecords.length) {
         populateSelect(materiSilabusSelect, [], '-- Silabus tidak dapat dimuat (isi manual) --');
-        silabusHint.textContent = 'Cek izin akses (Anyone with the link can view) pada sheet silabus.';
       }
     }
   }
@@ -1109,7 +1161,7 @@
     if (ustList.length) {
       dataUst = ustList;
       localStorage.setItem(CACHE_KEYS.ust, JSON.stringify(dataUst));
-      guruHint.textContent = `Tersedia ${dataUst.length} Ust/ah dari database baru.`;
+      guruHint.textContent = `Tersedia ${dataUst.length} Ust/ah dari database Darul Falah.`;
       landingStatus.textContent = `Sinkronisasi: ${dataUst.length} Ust/ah siap.`;
     }
 
@@ -1129,13 +1181,13 @@
       }));
       if (pelajaranFinal.length) {
         populateSelect(mapelSelect, pelajaranFinal, 'Pilih mata pelajaran');
-        mapelHint.textContent = `${pelajaranFinal.length} pelajaran dari sheet "${MAPEL_KELAS_SHEET_NAME}".`;
+        mapelHint.textContent = `${pelajaranFinal.length} pelajaran dari database.`;
       }
       populateSelect(kelasSelect, kelasFinal, 'Pilih kelas / jenjang');
       kelasHint.textContent = `${kelasFinal.length} kelas tersedia.`;
       if (jamFinal.length) {
         populateSelect(jamSelect, jamFinal, 'Pilih jam pelajaran');
-        jamHint.textContent = `${jamFinal.length} jam pelajaran dari sheet "${MAPEL_KELAS_SHEET_NAME}".`;
+        jamHint.textContent = `${jamFinal.length} jam pelajaran dari database.`;
       }
     }
   }
@@ -1154,28 +1206,17 @@
       populateSelect(kelasSelect, FALLBACK_KELAS, 'Pilih kelas / jenjang');
     }
 
-    let ustSynced = false;
+    let synced = false;
 
-    // 1. Ambil daftar Ust/ah & kode dari Web App khusus database nama ustadz
-    try {
-      const ustRes = await jsonpRequest({ action: 'ustadz', sheetId: SHEET_ID, gid: SHEET_GID }, UST_SCRIPT_URL);
-      const ustList = normalizeUstList(ustRes);
-      if (ustList.length) {
-        applyMasterData({ ustadz: ustList });
-        ustSynced = true;
-      }
-    } catch (_) {}
-
-    // 2. Ambil meta kelas/pelajaran/jam (dan fallback ustadz jika belum dapat)
     try {
       const meta = await jsonpRequest({ action: 'meta', sheetId: SHEET_ID, gid: SHEET_GID }, SCRIPT_URL);
       if (meta && meta.success) {
-        applyMasterData(ustSynced ? { ...meta, ustadz: dataUst } : meta);
-        if (Array.isArray(meta.ustadz) && meta.ustadz.length) ustSynced = true;
+        applyMasterData(meta);
+        synced = true;
       }
     } catch (_) {}
 
-    if (!ustSynced) {
+    if (!synced) {
       try {
         const urlUst = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(NAMA_SHEET_NAME)}&_=${Date.now()}`;
         const resUst = await fetch(urlUst, { cache: 'no-store' });
@@ -1189,14 +1230,33 @@
           }).filter(Boolean);
           if (list.length) {
             applyMasterData({ ustadz: list });
-            ustSynced = true;
+            synced = true;
           }
+        }
+      } catch (_) {}
+
+      try {
+        const urlPkj = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(MAPEL_KELAS_SHEET_NAME)}&_=${Date.now()}`;
+        const resPkj = await fetch(urlPkj, { cache: 'no-store' });
+        if (resPkj.ok) {
+          const rows = parseCSVRows(await resPkj.text());
+          const pelajaran = [], kelas = [], jam = [];
+          rows.forEach((cols, idx) => {
+            const a = (cols[0] || '').trim();
+            const b = (cols[1] || '').trim();
+            const c = (cols[2] || '').trim();
+            if (idx === 0 || (a.toLowerCase() === 'pelajaran' && b.toLowerCase() === 'kelas')) return;
+            if (a) pelajaran.push(a);
+            if (b) kelas.push(b);
+            if (c) jam.push(c);
+          });
+          applyMasterData({ ustadz: dataUst, pelajaran, kelas, jam });
         }
       } catch (_) {}
     }
 
     if (!dataUst.length) {
-      landingStatus.textContent = 'Sinkronisasi gagal: cek deploy Web App database Ust/ah / izin sheet.';
+      landingStatus.textContent = 'Sinkronisasi gagal: cek deploy Web App / izin sheet.';
     }
   }
 
@@ -1226,21 +1286,14 @@
       }
       return '';
     };
-
     const namaGuru = pick(['namaguru', 'nama guru', 'nama ust/ah', 'nama']);
     const kodeGuru = pick(['kodeguru', 'kode guru', 'kode']);
     const mapel = pick(['matapelajaran', 'mata pelajaran', 'pelajaran', 'mapel']);
     const kelas = pick(['kelasjenjang', 'kelas / jenjang', 'kelas']);
     const status = pick(['status', 'status materi']);
-    let belum = pick([
-      'materibelumselesai',
-      'materi yang belum selesai',
-      'materi belum selesai',
-      'belum selesai'
-    ]);
+    let belum = pick(['materibelumselesai', 'materi yang belum selesai', 'materi belum selesai', 'belum selesai']);
     if (isUuidLike(belum)) belum = '';
     const alasanVal = pick(['alasan', 'alasan tidak selesai', 'alasan materi tidak selesai']);
-
     return { namaGuru, kodeGuru, mapel, kelas, status, belum, alasan: alasanVal };
   }
 
@@ -1254,7 +1307,6 @@
       }
       return fallbackIdx;
     };
-
     const idxNama = findCol(['nama guru', 'nama ust', 'nama'], 4);
     const idxKode = findCol(['kode'], 3);
     const idxMapel = findCol(['mata pelajaran', 'pelajaran', 'mapel'], 6);
@@ -1305,7 +1357,6 @@
         ? (isOk ? '<span class="badge-ok">Selesai</span>' : `<span class="badge-no">${escapeHtml(r.status)}</span>`)
         : '-';
       const belumTeks = r.belum || (String(r.status).toLowerCase() !== 'selesai' ? r.alasan : '') || '-';
-
       return `<tr>
         <td>${i + 1}</td>
         <td><b>${escapeHtml(r.namaGuru)}</b></td>
@@ -1330,7 +1381,7 @@
     } catch (_) {}
 
     try {
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(INPUT_SHEET_NAME)}&_=${Date.now()}`;
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${SHEET_GID}&_=${Date.now()}`;
       const resp = await fetch(url, { cache: 'no-store' });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       const rows = parseCSVRows(await resp.text());
@@ -1338,7 +1389,7 @@
       renderRekapTable();
     } catch (_) {
       rekapSummary.textContent = 'Gagal memuat data rekapan.';
-      rekapTbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#991b1b;padding:18px">Gagal memuat sheet "${INPUT_SHEET_NAME}". Pastikan sheet sudah dibagikan atau action=rekap aktif di Code.gs.</td></tr>`;
+      rekapTbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#991b1b;padding:18px">Gagal memuat data rekapan dari sheet "${INPUT_SHEET_NAME}".</td></tr>`;
     }
   }
 
@@ -1348,9 +1399,8 @@
     btnModeAll.classList.toggle('active', !isUst);
     btnModeUst.classList.toggle('active', isUst);
     rekapFilterWrap.classList.toggle('hidden', !isUst);
-    if (isUst) {
-      rekapGuruFilter.focus();
-    } else {
+    if (isUst) rekapGuruFilter.focus();
+    else {
       rekapGuruFilter.value = '';
       rekapGuruSuggestions.classList.add('hidden');
     }
@@ -1365,47 +1415,12 @@
 
   document.getElementById('btnExportExcel').addEventListener('click', () => {
     const filtered = getFilteredRekapRows();
-    if (!filtered.length) {
-      alert('Tidak ada data untuk diekspor.');
-      return;
-    }
-    const filterName = (rekapMode === 'ust' && rekapGuruFilter.value.trim())
-      ? rekapGuruFilter.value.trim()
-      : 'Semua Ustadz-Ustadzah';
-
+    if (!filtered.length) return alert('Tidak ada data untuk diekspor.');
+    const filterName = (rekapMode === 'ust' && rekapGuruFilter.value.trim()) ? rekapGuruFilter.value.trim() : 'Semua Ustadz-Ustadzah';
     const rowsHtml = filtered.map((r, i) => `
-      <tr>
-        <td>${i + 1}</td>
-        <td>${escapeHtml(r.namaGuru)}</td>
-        <td>${escapeHtml(r.kodeGuru)}</td>
-        <td>${escapeHtml(r.mapel)}</td>
-        <td>${escapeHtml(r.kelas)}</td>
-        <td>${escapeHtml(r.status)}</td>
-        <td>${escapeHtml(r.belum || r.alasan || '-')}</td>
-      </tr>
+      <tr><td>${i + 1}</td><td>${escapeHtml(r.namaGuru)}</td><td>${escapeHtml(r.kodeGuru)}</td><td>${escapeHtml(r.mapel)}</td><td>${escapeHtml(r.kelas)}</td><td>${escapeHtml(r.status)}</td><td>${escapeHtml(r.belum || r.alasan || '-')}</td></tr>
     `).join('');
-
-    const xlsHtml = `
-      <html xmlns:o="urn:schemas-microsoft-com:office:office"
-            xmlns:x="urn:schemas-microsoft-com:office:excel"
-            xmlns="http://www.w3.org/TR/REC-html40">
-      <head><meta charset="utf-8"></head>
-      <body>
-        <h3>Rekap Materi Ajar - Ma'had Al Islam Darul Falah</h3>
-        <p>Filter: ${escapeHtml(filterName)}</p>
-        <table border="1">
-          <thead>
-            <tr>
-              <th>No</th><th>Nama Guru</th><th>Kode</th><th>Mata Pelajaran</th>
-              <th>Kelas</th><th>Status</th><th>Materi Belum Selesai</th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-      </body>
-      </html>
-    `;
-
+    const xlsHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"></head><body><h3>Rekap Materi Ajar - Ma'had Al Islam Darul Falah</h3><p>Filter: ${escapeHtml(filterName)}</p><table border="1"><thead><tr><th>No</th><th>Nama Guru</th><th>Kode</th><th>Mata Pelajaran</th><th>Kelas</th><th>Status</th><th>Materi Belum Selesai</th></tr></thead><tbody>${rowsHtml}</tbody></table></body></html>`;
     const blob = new Blob([xlsHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -1490,11 +1505,8 @@
     inputEl.addEventListener('input', () => {
       syncClearButtons();
       render(inputEl.value);
-      if (filterRekapOnPick) {
-        renderRekapTable();
-      } else if (pairedKodeEl) {
-        syncByNama(inputEl.value, inputEl, pairedKodeEl);
-      }
+      if (filterRekapOnPick) renderRekapTable();
+      else if (pairedKodeEl) syncByNama(inputEl.value, inputEl, pairedKodeEl);
     });
     inputEl.addEventListener('focus', () => {
       syncClearButtons();
@@ -1567,6 +1579,9 @@
       rekapGuruSuggestions.classList.add('hidden');
     }
   });
+
+  kelasSelect.addEventListener('change', filterAndPopulateSilabus);
+  mapelSelect.addEventListener('change', filterAndPopulateSilabus);
 
   function updateStatusFields() {
     const no = statusSelect.value === 'Tidak Selesai';
