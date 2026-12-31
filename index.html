@@ -1,0 +1,1561 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14532d">
+  <meta name="description" content="Aplikasi input dan rekap materi ajar Ma'had Al Islam Darussalam Pengkok, Kedawung, Sragen">
+  <link rel="manifest" href="manifest.json?v=6">
+  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=6">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=6">
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=6">
+  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=6">
+  <link rel="apple-touch-icon" href="./favicon.png?v=6">
+  <title>Rekap Materi Ajar | Ma'had Al Islam Darussalam</title>
+  <style>
+    :root {
+      --green: #14532d;
+      --green2: #166534;
+      --gold: #b45309;
+      --bg: #f3f6f3;
+      --line: #dce5dc;
+      --muted: #647067;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: #17231a;
+      background: var(--bg);
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    /* ===== HALAMAN UTAMA (LANDING) ===== */
+    .landing-screen {
+      min-height: 100vh;
+      width: 100%;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(20,83,45,0.16) 100%),
+        url('DEPAN DS.jpg') center center / cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+    .landing-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.44);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border-radius: 26px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+    }
+    .landing-logo-wrap {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 14px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 20px rgba(20, 83, 45, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: hidden;
+    }
+    .landing-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95));
+    }
+    .landing-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      color: var(--gold);
+      text-transform: uppercase;
+      text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.98),
+        0 0 16px rgba(255, 255, 255, 0.92),
+        0 1px 2px rgba(255, 255, 255, 1);
+    }
+    .landing-subtitle {
+      margin: 6px 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.02em;
+      text-shadow:
+        0 0 7px rgba(255, 255, 255, 0.98),
+        0 0 14px rgba(255, 255, 255, 0.9);
+    }
+    .landing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(236, 253, 243, 0.86);
+      border: 1px solid rgba(204, 235, 216, 0.95);
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 650;
+      margin-bottom: 16px;
+      text-decoration: none;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+    }
+    .landing-badge:hover { background: rgba(220, 252, 231, 0.96); }
+
+    .home-lookup-row {
+      display: grid;
+      grid-template-columns: 1.65fr 0.85fr;
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    .home-field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 4px;
+      padding-left: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-shadow:
+        0 0 6px rgba(255, 255, 255, 0.98),
+        0 0 12px rgba(255, 255, 255, 0.9);
+    }
+    .home-name-input {
+      width: 100%;
+      padding: 12px 36px 12px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #1e293b;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      font-size: 14.5px;
+      font-weight: 650;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), 0 0 10px rgba(255, 255, 255, 0.6);
+    }
+    .home-name-input:focus {
+      outline: 3px solid rgba(22, 163, 74, 0.28);
+      border-color: var(--green);
+      background: #ffffff;
+    }
+
+    .landing-note {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0 0 12px;
+      text-shadow:
+        0 0 7px rgba(255, 255, 255, 0.98),
+        0 0 14px rgba(255, 255, 255, 0.92);
+    }
+    .landing-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .btn-choice {
+      padding: 13px 10px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 0 10px rgba(255, 255, 255, 0.7);
+    }
+    .btn-input {
+      background: rgba(254, 249, 195, 0.92);
+      border-color: #854d0e;
+      color: #1c1917;
+    }
+    .btn-rekap {
+      background: rgba(240, 253, 244, 0.92);
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+
+    .landing-footer-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .btn-pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14), 0 0 8px rgba(255, 255, 255, 0.65);
+    }
+    .btn-admin { background: var(--green); color: #fff; }
+    .btn-install { background: #ca9a24; color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .landing-status {
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0f172a;
+      text-shadow:
+        0 0 7px rgba(255, 255, 255, 0.98),
+        0 0 14px rgba(255, 255, 255, 0.95);
+    }
+
+    /* ===== HALAMAN APLIKASI (FORM & REKAP) ===== */
+    header {
+      background: linear-gradient(135deg, #14532d, #238044);
+      color: white;
+      padding: 18px 16px 28px;
+    }
+    .head {
+      max-width: 980px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .head-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+    .head-logo-wrap { width: 58px; height: 58px; flex-shrink: 0; }
+    .head-logo { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .head-info { min-width: 0; flex: 1; }
+    .mahad-name {
+      font-size: clamp(14.5px, 4.1vw, 21px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+    .mahad-address {
+      font-size: clamp(11px, 3vw, 12.5px);
+      font-weight: 400;
+      opacity: 0.92;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+    .head-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header h1 { font-size: clamp(19px, 4.5vw, 25px); font-weight: 750; margin: 0 0 2px; }
+    header p { margin: 0; opacity: 0.88; font-size: 13px; font-weight: 400; }
+    .btn-back-home {
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    main { max-width: 980px; margin: -13px auto 40px; padding: 0 14px; }
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px #173b1c0c;
+    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--green);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--green); color: white; border-color: var(--green); }
+    .intro { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .guru-kode-row { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 6px; position: relative; }
+    .wide { grid-column: 1 / -1; }
+    label { font-size: 13px; font-weight: 650; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #cbd5cc;
+      border-radius: 10px;
+      padding: 12px;
+      font: inherit;
+      font-size: 15px;
+      background: #fff;
+      color: #17231a;
+      min-height: 46px;
+    }
+    .clearable-wrap input {
+      padding-right: 38px;
+    }
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.16);
+      color: #334155;
+      font-size: 15px;
+      line-height: 1;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      z-index: 5;
+    }
+    .clear-btn:hover {
+      background: rgba(220, 38, 38, 0.16);
+      color: #991b1b;
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      outline: 3px solid #16a34a22;
+      border-color: #238044;
+    }
+    .hint { font-size: 12px; color: var(--muted); }
+
+    .autocomplete-wrap { position: relative; }
+    .suggestions {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      min-width: 220px;
+      background: #fff;
+      border: 1px solid #cbd5cc;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      max-height: 220px;
+      overflow-y: auto;
+      z-index: 70;
+      text-align: left;
+    }
+    .suggestion-item {
+      padding: 10px 12px;
+      font-size: 13.5px;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .suggestion-item:last-child { border-bottom: 0; }
+    .suggestion-item:hover { background: #ecfdf3; color: var(--green); font-weight: 650; }
+    .kode-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .suggestion-empty { padding: 10px 12px; font-size: 13px; color: var(--muted); }
+
+    /* ===== TOOLBAR & TABEL REKAPAN (7 KOLOM) ===== */
+    .rekap-toolbar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 14px;
+      padding: 14px;
+      background: #f7faf7;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .mode-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mode-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--green);
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .mode-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .rekap-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-tool {
+      border: 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-refresh { background: #e2e8f0; color: #0f172a; }
+    .btn-print { background: #1d4ed8; color: #fff; }
+    .btn-excel { background: #15803d; color: #fff; }
+
+    .rekap-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    table.rekap-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 640px;
+    }
+    table.rekap-table th {
+      background: #14532d;
+      color: #fff;
+      text-align: left;
+      padding: 10px 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    table.rekap-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid #e5ece5;
+      vertical-align: top;
+    }
+    table.rekap-table tr:nth-child(even) td { background: #f9fbf9; }
+    .badge-ok {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+    .badge-no {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+    .submit {
+      border: 0;
+      background: var(--green);
+      color: white;
+      font-weight: 700;
+      padding: 13px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 48px;
+    }
+    .submit:disabled { opacity: 0.6; cursor: wait; }
+    .reset {
+      border: 1px solid var(--line);
+      background: white;
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .status { margin-top: 14px; padding: 12px; border-radius: 10px; font-size: 14px; display: none; }
+    .status.show { display: block; }
+    .status.info { background: #eff6ff; color: #1e40af; }
+    .status.ok { background: #ecfdf3; color: #166534; }
+    .status.err { background: #fef2f2; color: #991b1b; }
+    .linkbox {
+      margin-top: 16px;
+      padding: 14px;
+      background: #f7faf7;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 14px;
+    }
+    .linkbox a { color: var(--green2); font-weight: 650; }
+    footer { text-align: center; color: var(--muted); font-size: 12px; padding: 18px; }
+
+    @media (max-width: 780px) { .rekap-toolbar { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .guru-kode-row { grid-template-columns: 1fr; }
+      .home-lookup-row { grid-template-columns: 1fr; }
+      .panel { padding: 16px; }
+      .tabs { display: grid; grid-template-columns: 1fr 1fr; }
+      .tab { padding: 10px 7px; }
+      .head-logo-wrap { width: 50px; height: 50px; }
+    }
+
+    @media print {
+      #landingScreen, header .btn-back-home, .tabs, .rekap-toolbar, .linkbox, footer, .clear-btn {
+        display: none !important;
+      }
+      body, main, .panel {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: 0 !important;
+      }
+      header {
+        background: #fff !important;
+        color: #000 !important;
+        padding: 0 0 12px !important;
+        border-bottom: 2px solid #14532d;
+      }
+      .mahad-name { color: #14532d !important; }
+      table.rekap-table { min-width: 0; font-size: 11px; }
+      table.rekap-table th { background: #e2e8f0 !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+
+<section id="landingScreen" class="landing-screen" aria-label="Halaman Utama">
+  <div class="landing-card">
+    <div class="landing-logo-wrap">
+      <img src="LOGO.png" alt="Logo Ma'had Al Islam Darussalam" class="landing-logo">
+    </div>
+    <h1 class="landing-title">MA'HAD AL ISLAM<br>DARUSSALAM</h1>
+    <p class="landing-subtitle">Pengkok, Kedawung, Sragen, Jawa Tengah</p>
+    <a class="landing-badge" href="https://bit.ly/mahisda" target="_blank" rel="noopener">📍 Google Maps Ma'had (bit.ly/mahisda)</a>
+
+    <div class="home-lookup-row">
+      <div class="autocomplete-wrap clearable-wrap">
+        <label class="home-field-label" for="homeGuru">Nama Ust/ah</label>
+        <input id="homeGuru" class="home-name-input" type="text" value="" placeholder="Ketik 2–3 huruf…" aria-label="Nama Ust/ah" autocomplete="off">
+        <button type="button" class="clear-btn hidden" data-clear-for="homeGuru" aria-label="Hapus Nama Ust/ah" title="Hapus">×</button>
+        <div id="homeGuruSuggestions" class="suggestions hidden" role="listbox" aria-label="Pilihan Nama Ust/ah"></div>
+      </div>
+      <div class="autocomplete-wrap clearable-wrap">
+        <label class="home-field-label" for="homeKode">Kode</label>
+        <input id="homeKode" class="home-name-input" type="text" value="" placeholder="Kode" aria-label="Kode Ust/ah" autocomplete="off">
+        <button type="button" class="clear-btn hidden" data-clear-for="homeKode" aria-label="Hapus Kode Ust/ah" title="Hapus">×</button>
+        <div id="homeKodeSuggestions" class="suggestions hidden" role="listbox" aria-label="Pilihan Kode Ust/ah"></div>
+      </div>
+    </div>
+
+    <p class="landing-note">Ketik 2–3 huruf nama atau ketik kode Ust/ah di samping</p>
+
+    <div class="landing-grid-2">
+      <button type="button" class="btn-choice btn-input" id="btnGoInput">📝 INPUT MATERI</button>
+      <button type="button" class="btn-choice btn-rekap" id="btnGoRekap">📊 REKAPAN</button>
+    </div>
+
+    <div class="landing-footer-actions">
+      <a class="btn-pill btn-admin" href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">🔒 Buka Sheets</a>
+      <button type="button" class="btn-pill btn-install" id="btnInstallApp">📲 Install Android</button>
+      <button type="button" class="btn-pill btn-wa" id="btnShareWa">💬 Share WhatsApp</button>
+    </div>
+
+    <div class="landing-status" id="landingStatus">Sinkronisasi data sheet siap…</div>
+  </div>
+</section>
+
+<div id="appScreen" class="hidden">
+  <header>
+    <div class="head">
+      <div class="head-top">
+        <div class="head-logo-wrap">
+          <img src="LOGO.png" alt="Logo" class="head-logo">
+        </div>
+        <div class="head-info">
+          <div class="mahad-name">MA'HAD AL ISLAM DARUSSALAM</div>
+          <div class="mahad-address">Pengkok, Kedawung, Sragen, Jawa Tengah</div>
+        </div>
+      </div>
+      <div class="head-bottom">
+        <div>
+          <h1>Rekap Materi Ajar</h1>
+          <p>Form laporan pelaksanaan kegiatan belajar mengajar</p>
+        </div>
+        <button type="button" class="btn-back-home" id="btnBackHome">← Beranda</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs" role="tablist" aria-label="Navigasi aplikasi">
+      <button class="tab active" id="tabInput" type="button" role="tab" aria-selected="true">Input Materi</button>
+      <button class="tab" id="tabSheet" type="button" role="tab" aria-selected="false">Buka Rekapan</button>
+    </div>
+
+    <section class="panel" id="inputPanel">
+      <p class="intro">Isi laporan setelah KBM. Pilihan <b>Nama</b> & <b>Kode</b> dari sheet <b>Nama Ust/ah</b>, sedangkan <b>Pelajaran</b>, <b>Kelas</b>, dan <b>Jam Pelajaran</b> dari sheet <b>pelajaran dan kelas</b>.</p>
+      <form id="materiForm" autocomplete="off">
+        <div class="grid">
+          <div class="field">
+            <label for="tanggal">Tanggal KBM *</label>
+            <input id="tanggal" name="tanggal" type="date" required>
+          </div>
+          <div class="field">
+            <div class="guru-kode-row">
+              <div class="field">
+                <label for="guru">Nama Guru *</label>
+                <div class="autocomplete-wrap clearable-wrap">
+                  <input id="guru" name="namaGuru" type="text" placeholder="Ketik 2–3 huruf nama…" autocomplete="off" required>
+                  <button type="button" class="clear-btn hidden" data-clear-for="guru" aria-label="Hapus Nama Guru" title="Hapus">×</button>
+                  <div id="guruSuggestions" class="suggestions hidden" role="listbox" aria-label="Saran Nama Guru"></div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="kodeGuru">Kode</label>
+                <div class="autocomplete-wrap clearable-wrap">
+                  <input id="kodeGuru" name="kodeGuru" type="text" placeholder="Kode" autocomplete="off">
+                  <button type="button" class="clear-btn hidden" data-clear-for="kodeGuru" aria-label="Hapus Kode Guru" title="Hapus">×</button>
+                  <div id="kodeSuggestions" class="suggestions hidden" role="listbox" aria-label="Saran Kode Guru"></div>
+                </div>
+              </div>
+            </div>
+            <span class="hint" id="guruHint">Memuat data nama (kolom B) & kode (kolom C) dari sheet Nama Ust/ah…</span>
+          </div>
+
+          <div class="field">
+            <label for="kelas">Kelas / Jenjang *</label>
+            <select id="kelas" name="kelasJenjang" required>
+              <option value="">Pilih kelas / jenjang</option>
+            </select>
+            <span class="hint" id="kelasHint">Memuat daftar kelas dari sheet "pelajaran dan kelas"…</span>
+          </div>
+
+          <div class="field">
+            <label for="mapel">Mata Pelajaran *</label>
+            <select id="mapel" name="mataPelajaran" required>
+              <option value="">Pilih mata pelajaran</option>
+            </select>
+            <span class="hint" id="mapelHint">Memuat daftar pelajaran dari sheet "pelajaran dan kelas"…</span>
+          </div>
+
+          <div class="field">
+            <label for="jam">Jam Pelajaran *</label>
+            <select id="jam" name="jamPelajaran" required>
+              <option value="">Pilih jam pelajaran</option>
+            </select>
+            <span class="hint" id="jamHint">Memuat daftar jam pelajaran dari sheet "pelajaran dan kelas"…</span>
+          </div>
+
+          <div class="field">
+            <label for="statusMateri">Status Materi *</label>
+            <select id="statusMateri" name="status" required>
+              <option value="">Pilih status</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Tidak Selesai">Tidak Selesai</option>
+            </select>
+          </div>
+
+          <div class="field wide">
+            <label for="materi">Bab / Materi yang Diajarkan *</label>
+            <textarea id="materi" name="babMateri" placeholder="Tuliskan bab atau materi yang diajarkan" required></textarea>
+          </div>
+          <div class="field wide hidden" id="alasanWrap">
+            <label for="alasan">Alasan Materi Tidak Selesai *</label>
+            <textarea id="alasan" name="alasan" placeholder="Jelaskan alasan materi belum selesai"></textarea>
+          </div>
+          <div class="field wide hidden" id="belumWrap">
+            <label for="belum">Materi yang Belum Selesai</label>
+            <textarea id="belum" name="materiBelumSelesai" placeholder="Tuliskan bagian materi yang belum tersampaikan"></textarea>
+          </div>
+          <div class="field wide">
+            <label for="tindakLanjut">Rencana Tindak Lanjut</label>
+            <textarea id="tindakLanjut" name="rencanaTindakLanjut" placeholder="Contoh: Dilanjutkan pada pertemuan berikutnya"></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="submit" id="submitBtn" type="submit">Kirim Laporan</button>
+          <button class="reset" type="reset">Bersihkan Form</button>
+        </div>
+        <div id="message" class="status" role="status" aria-live="polite"></div>
+      </form>
+      <div class="linkbox">
+        Database Google Sheets:
+        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">Buka Spreadsheet Rekap Materi Ajar</a>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="sheetPanel">
+      <h2 style="font-size:19px;margin:0 0 6px">Rekapan Materi Ajar</h2>
+      <p class="intro">Menampilkan <b>No</b>, <b>Nama Guru</b>, <b>Kode</b>, <b>Mata Pelajaran</b>, <b>Kelas</b>, <b>Status</b>, dan <b>Materi Belum Selesai</b> dari sheet <b>Input Materi</b>.</p>
+
+      <div class="rekap-toolbar">
+        <div class="mode-group" role="group" aria-label="Mode tampilan rekapan">
+          <button type="button" class="mode-btn active" id="btnModeAll">Semua Ust/ah</button>
+          <button type="button" class="mode-btn" id="btnModeUst">Per Ust/ah Tertentu</button>
+        </div>
+
+        <div class="autocomplete-wrap clearable-wrap hidden" id="rekapFilterWrap">
+          <label class="home-field-label" for="rekapGuruFilter">Nama Ust/ah</label>
+          <input id="rekapGuruFilter" type="text" placeholder="Ketik 2–3 huruf nama Ust/ah…" autocomplete="off">
+          <button type="button" class="clear-btn hidden" data-clear-for="rekapGuruFilter" aria-label="Hapus Filter Nama Ust/ah" title="Hapus">×</button>
+          <div id="rekapGuruSuggestions" class="suggestions hidden" role="listbox" aria-label="Saran Nama Ust/ah Rekapan"></div>
+        </div>
+
+        <div class="rekap-actions">
+          <button type="button" class="btn-tool btn-refresh" id="btnRefreshRekap">↻ Muat Ulang</button>
+          <button type="button" class="btn-tool btn-print" id="btnPrintRekap">🖨 Cetak</button>
+          <button type="button" class="btn-tool btn-excel" id="btnExportExcel">📥 Ekspor Excel</button>
+        </div>
+      </div>
+
+      <div class="rekap-meta">
+        <span id="rekapSummary">Memuat data rekapan…</span>
+        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">Buka di Google Sheets ↗</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="rekap-table" id="rekapTable">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Guru</th>
+              <th>Kode</th>
+              <th>Mata Pelajaran</th>
+              <th>Kelas</th>
+              <th>Status</th>
+              <th>Materi Belum Selesai</th>
+            </tr>
+          </thead>
+          <tbody id="rekapTbody">
+            <tr><td colspan="7" style="text-align:center;color:#647067;padding:18px">Memuat data…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>Ma'had Al Islam Darussalam · Pengkok, Kedawung, Sragen, Jawa Tengah</footer>
+</div>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxyss2nUHlVPItPQNPHyu5VcH8U4DY0qQDb2htjwgMc-2ymsb49iBdiHJrXSDlUGZX8/exec';
+  const SHEET_ID = '1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU';
+  const NAMA_SHEET_NAME = 'Nama Ust/ah';
+  const MAPEL_KELAS_SHEET_NAME = 'pelajaran dan kelas';
+  const INPUT_SHEET_NAME = 'Input Materi';
+  const FALLBACK_KELAS = ['7a', '7i', '8', '9a', '9i', '10', '11', '12'];
+
+  const landingScreen = document.getElementById('landingScreen');
+  const appScreen = document.getElementById('appScreen');
+  const landingStatus = document.getElementById('landingStatus');
+
+  const homeGuruInput = document.getElementById('homeGuru');
+  const homeKodeInput = document.getElementById('homeKode');
+  const homeGuruSuggestions = document.getElementById('homeGuruSuggestions');
+  const homeKodeSuggestions = document.getElementById('homeKodeSuggestions');
+
+  const form = document.getElementById('materiForm');
+  const guruInput = document.getElementById('guru');
+  const kodeInput = document.getElementById('kodeGuru');
+  const guruSuggestions = document.getElementById('guruSuggestions');
+  const kodeSuggestions = document.getElementById('kodeSuggestions');
+  const guruHint = document.getElementById('guruHint');
+
+  const kelasSelect = document.getElementById('kelas');
+  const mapelSelect = document.getElementById('mapel');
+  const jamSelect = document.getElementById('jam');
+  const kelasHint = document.getElementById('kelasHint');
+  const mapelHint = document.getElementById('mapelHint');
+  const jamHint = document.getElementById('jamHint');
+
+  const statusSelect = document.getElementById('statusMateri');
+  const alasanWrap = document.getElementById('alasanWrap');
+  const belumWrap = document.getElementById('belumWrap');
+  const alasan = document.getElementById('alasan');
+  const msg = document.getElementById('message');
+  const submitBtn = document.getElementById('submitBtn');
+
+  const btnModeAll = document.getElementById('btnModeAll');
+  const btnModeUst = document.getElementById('btnModeUst');
+  const rekapFilterWrap = document.getElementById('rekapFilterWrap');
+  const rekapGuruFilter = document.getElementById('rekapGuruFilter');
+  const rekapGuruSuggestions = document.getElementById('rekapGuruSuggestions');
+  const rekapSummary = document.getElementById('rekapSummary');
+  const rekapTbody = document.getElementById('rekapTbody');
+
+  let dataUst = [];
+  let rekapRows = [];
+  let rekapMode = 'all';
+  let deferredPrompt = null;
+
+  document.getElementById('tanggal').value = new Date().toLocaleDateString('en-CA');
+
+  function syncClearButtons() {
+    document.querySelectorAll('.clear-btn').forEach(btn => {
+      const targetId = btn.getAttribute('data-clear-for');
+      const input = document.getElementById(targetId);
+      if (!input) return;
+      const hasVal = input.value.trim().length > 0;
+      btn.classList.toggle('hidden', !hasVal);
+
+      const hasLabel = !!input.closest('.clearable-wrap')?.querySelector('label');
+      if (hasLabel) {
+        const label = input.closest('.clearable-wrap').querySelector('label');
+        const labelHeight = label ? label.offsetHeight + 4 : 18;
+        const inputHeight = input.offsetHeight || 46;
+        btn.style.top = (labelHeight + inputHeight / 2) + 'px';
+      } else {
+        btn.style.top = '50%';
+      }
+    });
+  }
+
+  document.querySelectorAll('.clear-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const targetId = btn.getAttribute('data-clear-for');
+      const input = document.getElementById(targetId);
+      if (!input) return;
+      input.value = '';
+      input.focus();
+
+      if (targetId === 'homeGuru') {
+        guruInput.value = '';
+        homeGuruSuggestions.classList.add('hidden');
+      } else if (targetId === 'homeKode') {
+        kodeInput.value = '';
+        homeKodeSuggestions.classList.add('hidden');
+      } else if (targetId === 'guru') {
+        homeGuruInput.value = '';
+        guruSuggestions.classList.add('hidden');
+      } else if (targetId === 'kodeGuru') {
+        homeKodeInput.value = '';
+        kodeSuggestions.classList.add('hidden');
+      } else if (targetId === 'rekapGuruFilter') {
+        rekapGuruSuggestions.classList.add('hidden');
+        renderRekapTable();
+      }
+      syncClearButtons();
+    });
+  });
+
+  function openApp(tab = 'input') {
+    const namaHome = homeGuruInput.value.trim();
+    const kodeHome = homeKodeInput.value.trim();
+    if (namaHome) guruInput.value = namaHome;
+    if (kodeHome) kodeInput.value = kodeHome;
+
+    landingScreen.classList.add('hidden');
+    appScreen.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showTab(tab === 'sheet' ? 'sheet' : 'input');
+    if (tab === 'sheet') {
+      if (namaHome) {
+        setRekapMode('ust');
+        rekapGuruFilter.value = namaHome;
+      }
+      loadRekapData();
+    }
+    syncClearButtons();
+  }
+  function openHome() {
+    appScreen.classList.add('hidden');
+    landingScreen.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    syncClearButtons();
+  }
+  function showTab(tab) {
+    const isInput = tab === 'input';
+    document.getElementById('inputPanel').classList.toggle('hidden', !isInput);
+    document.getElementById('sheetPanel').classList.toggle('hidden', isInput);
+    document.getElementById('tabInput').classList.toggle('active', isInput);
+    document.getElementById('tabSheet').classList.toggle('active', !isInput);
+    if (!isInput) loadRekapData();
+    syncClearButtons();
+  }
+
+  document.getElementById('btnGoInput').addEventListener('click', () => openApp('input'));
+  document.getElementById('btnGoRekap').addEventListener('click', () => openApp('sheet'));
+  document.getElementById('btnBackHome').addEventListener('click', openHome);
+  document.getElementById('tabInput').addEventListener('click', () => showTab('input'));
+  document.getElementById('tabSheet').addEventListener('click', () => showTab('sheet'));
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  document.getElementById('btnInstallApp').addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    } else {
+      alert('Untuk menginstall di Android, buka menu titik tiga browser (Chrome) lalu pilih "Tambahkan ke layar utama" atau "Install aplikasi".');
+    }
+  });
+  document.getElementById('btnShareWa').addEventListener('click', () => {
+    const text = encodeURIComponent("Rekap Materi Ajar - Ma'had Al Islam Darussalam:\n" + location.href);
+    window.open('https://wa.me/?text=' + text, '_blank', 'noopener');
+  });
+
+  function jsonpRequest(params) {
+    return new Promise((resolve, reject) => {
+      const cb = 'darussalamCb_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+      const script = document.createElement('script');
+      const timer = setTimeout(() => { cleanup(); reject(new Error('Timeout')); }, 12000);
+      function cleanup() { clearTimeout(timer); delete window[cb]; script.remove(); }
+      window[cb] = (res) => { cleanup(); resolve(res); };
+      script.onerror = () => { cleanup(); reject(new Error('JSONP error')); };
+      const qs = new URLSearchParams({ ...params, callback: cb, _: Date.now() });
+      script.src = SCRIPT_URL + '?' + qs.toString();
+      document.head.appendChild(script);
+    });
+  }
+
+  function parseCSVRows(text) {
+    const rows = [];
+    const lines = text.split(/\r?\n/);
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      const cells = [];
+      let cur = '', inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          cells.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      cells.push(cur.trim());
+      rows.push(cells);
+    }
+    return rows;
+  }
+
+  function populateSelect(selectEl, values, placeholderText) {
+    const currentVal = selectEl.value;
+    selectEl.innerHTML = '';
+    const opt0 = document.createElement('option');
+    opt0.value = '';
+    opt0.textContent = placeholderText;
+    selectEl.appendChild(opt0);
+
+    const uniqueVals = [...new Set(values.map(v => String(v || '').trim()).filter(Boolean))];
+    uniqueVals.forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      selectEl.appendChild(opt);
+    });
+
+    if (currentVal && uniqueVals.includes(currentVal)) {
+      selectEl.value = currentVal;
+    }
+  }
+
+  function applyMasterData(meta) {
+    if (Array.isArray(meta.ustadz) && meta.ustadz.length) {
+      dataUst = meta.ustadz;
+      localStorage.setItem('darussalam_ust_bc_v1', JSON.stringify(dataUst));
+      guruHint.textContent = `Tersedia ${dataUst.length} Ust/ah dari "${NAMA_SHEET_NAME}".`;
+      landingStatus.textContent = `Sinkronisasi: ${dataUst.length} Ust/ah siap.`;
+    }
+
+    const kelasRaw = Array.isArray(meta.kelas) ? meta.kelas : [];
+    const kelasFinal = kelasRaw.length >= 8
+      ? [...new Set(kelasRaw)]
+      : [...new Set([...kelasRaw, ...FALLBACK_KELAS])];
+
+    const pelajaranFinal = Array.isArray(meta.pelajaran) ? [...new Set(meta.pelajaran)] : [];
+    const jamFinal = Array.isArray(meta.jam) ? [...new Set(meta.jam)] : [];
+
+    if (pelajaranFinal.length || kelasFinal.length || jamFinal.length) {
+      localStorage.setItem('darussalam_pkj_v1', JSON.stringify({
+        pelajaran: pelajaranFinal,
+        kelas: kelasFinal,
+        jam: jamFinal
+      }));
+      if (pelajaranFinal.length) {
+        populateSelect(mapelSelect, pelajaranFinal, 'Pilih mata pelajaran');
+        mapelHint.textContent = `${pelajaranFinal.length} pelajaran dari sheet "${MAPEL_KELAS_SHEET_NAME}".`;
+      }
+      populateSelect(kelasSelect, kelasFinal, 'Pilih kelas / jenjang');
+      kelasHint.textContent = `${kelasFinal.length} kelas tersedia.`;
+      if (jamFinal.length) {
+        populateSelect(jamSelect, jamFinal, 'Pilih jam pelajaran');
+        jamHint.textContent = `${jamFinal.length} jam pelajaran dari sheet "${MAPEL_KELAS_SHEET_NAME}".`;
+      }
+    }
+  }
+
+  async function loadAllMasterData() {
+    try {
+      const cachedUst = JSON.parse(localStorage.getItem('darussalam_ust_bc_v1') || '[]');
+      if (Array.isArray(cachedUst) && cachedUst.length) {
+        dataUst = cachedUst;
+        landingStatus.textContent = `Sinkronisasi: ${dataUst.length} Ust/ah (cache) · memperbarui…`;
+      }
+      const cachedPkj = JSON.parse(localStorage.getItem('darussalam_pkj_v1') || 'null');
+      if (cachedPkj) applyMasterData(cachedPkj);
+      else populateSelect(kelasSelect, FALLBACK_KELAS, 'Pilih kelas / jenjang');
+    } catch (_) {
+      populateSelect(kelasSelect, FALLBACK_KELAS, 'Pilih kelas / jenjang');
+    }
+
+    let synced = false;
+
+    try {
+      const meta = await jsonpRequest({ action: 'meta' });
+      if (meta && meta.success) {
+        applyMasterData(meta);
+        synced = true;
+      }
+    } catch (_) {}
+
+    if (!synced) {
+      try {
+        const urlUst = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(NAMA_SHEET_NAME)}&_=${Date.now()}`;
+        const resUst = await fetch(urlUst, { cache: 'no-store' });
+        if (resUst.ok) {
+          const rows = parseCSVRows(await resUst.text());
+          const list = rows.map((cols, idx) => {
+            const nama = (cols[1] || '').trim();
+            const kode = (cols[2] || '').trim();
+            if (idx === 0 && nama.toLowerCase() === 'nama' && kode.toLowerCase() === 'kode') return null;
+            return nama ? { nama, kode } : null;
+          }).filter(Boolean);
+          if (list.length) {
+            dataUst = list;
+            localStorage.setItem('darussalam_ust_bc_v1', JSON.stringify(dataUst));
+            guruHint.textContent = `Tersedia ${dataUst.length} Ust/ah dari "${NAMA_SHEET_NAME}".`;
+            landingStatus.textContent = `Sinkronisasi: ${dataUst.length} Ust/ah siap.`;
+            synced = true;
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const urlPkj = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(MAPEL_KELAS_SHEET_NAME)}&_=${Date.now()}`;
+        const resPkj = await fetch(urlPkj, { cache: 'no-store' });
+        if (resPkj.ok) {
+          const rows = parseCSVRows(await resPkj.text());
+          const pelajaran = [], kelas = [], jam = [];
+          rows.forEach((cols, idx) => {
+            const a = (cols[0] || '').trim();
+            const b = (cols[1] || '').trim();
+            const c = (cols[2] || '').trim();
+            if (idx === 0 || (a.toLowerCase() === 'pelajaran' && b.toLowerCase() === 'kelas')) return;
+            if (a) pelajaran.push(a);
+            if (b) kelas.push(b);
+            if (c) jam.push(c);
+          });
+          applyMasterData({ pelajaran, kelas, jam });
+        }
+      } catch (_) {}
+    }
+
+    if (!dataUst.length) {
+      landingStatus.textContent = 'Sinkronisasi gagal: cek deploy Code.gs (New version) / izin sheet.';
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"');
+  }
+
+  function isUuidLike(v) {
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v || '').trim());
+  }
+
+  function normalizeRekapRow(r) {
+    const lowerMap = {};
+    Object.keys(r || {}).forEach(k => {
+      lowerMap[String(k).trim().toLowerCase()] = r[k];
+    });
+    const pick = (keys) => {
+      for (const k of keys) {
+        const v = lowerMap[k.toLowerCase()];
+        if (v !== undefined && v !== null && String(v).trim() !== '') {
+          return String(v).trim();
+        }
+      }
+      return '';
+    };
+
+    const namaGuru = pick(['namaguru', 'nama guru', 'nama ust/ah', 'nama']);
+    const kodeGuru = pick(['kodeguru', 'kode guru', 'kode']);
+    const mapel = pick(['matapelajaran', 'mata pelajaran', 'pelajaran', 'mapel']);
+    const kelas = pick(['kelasjenjang', 'kelas / jenjang', 'kelas']);
+    const status = pick(['status', 'status materi']);
+    let belum = pick([
+      'materibelumselesai',
+      'materi yang belum selesai',
+      'materi belum selesai',
+      'belum selesai'
+    ]);
+    if (isUuidLike(belum)) belum = '';
+    const alasanVal = pick(['alasan', 'alasan tidak selesai', 'alasan materi tidak selesai']);
+
+    return { namaGuru, kodeGuru, mapel, kelas, status, belum, alasan: alasanVal };
+  }
+
+  function mapCsvRowsByHeader(rows) {
+    if (!rows.length) return [];
+    const headers = rows[0].map(h => String(h || '').trim().toLowerCase());
+    const findCol = (candidates, fallbackIdx) => {
+      for (const c of candidates) {
+        const idx = headers.findIndex(h => h === c || h.includes(c));
+        if (idx !== -1) return idx;
+      }
+      return fallbackIdx;
+    };
+
+    const idxNama = findCol(['nama guru', 'nama ust', 'nama'], 4);
+    const idxKode = findCol(['kode'], 3);
+    const idxMapel = findCol(['mata pelajaran', 'pelajaran', 'mapel'], 6);
+    const idxKelas = findCol(['kelas', 'jenjang'], 5);
+    const idxStatus = findCol(['status'], 8);
+    const idxBelum = findCol(['materi yang belum selesai', 'materi belum selesai', 'belum selesai'], 9);
+
+    return rows.slice(1).map(cols => {
+      let belum = (cols[idxBelum] || '').trim();
+      if (isUuidLike(belum)) belum = '';
+      return {
+        namaGuru: (cols[idxNama] || '').trim(),
+        kodeGuru: (cols[idxKode] || '').trim(),
+        mapel: (cols[idxMapel] || '').trim(),
+        kelas: (cols[idxKelas] || '').trim(),
+        status: (cols[idxStatus] || '').trim(),
+        belum,
+        alasan: ''
+      };
+    }).filter(r => r.namaGuru || r.mapel || r.belum);
+  }
+
+  function getFilteredRekapRows() {
+    if (rekapMode === 'all') return rekapRows;
+    const q = rekapGuruFilter.value.trim().toLowerCase();
+    if (!q) return rekapRows;
+    return rekapRows.filter(r =>
+      String(r.namaGuru || '').toLowerCase().includes(q) ||
+      String(r.kodeGuru || '').toLowerCase() === q
+    );
+  }
+
+  function renderRekapTable() {
+    const filtered = getFilteredRekapRows();
+    const labelFilter = rekapMode === 'ust' && rekapGuruFilter.value.trim()
+      ? ` · Filter: "${rekapGuruFilter.value.trim()}"`
+      : ' · Semua Ust/ah';
+    rekapSummary.textContent = `Menampilkan ${filtered.length} dari ${rekapRows.length} laporan${labelFilter}`;
+
+    if (!filtered.length) {
+      rekapTbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#647067;padding:18px">Tidak ada data rekapan yang cocok.</td></tr>`;
+      return;
+    }
+
+    rekapTbody.innerHTML = filtered.map((r, i) => {
+      const isOk = String(r.status).toLowerCase() === 'selesai';
+      const badge = r.status
+        ? (isOk ? '<span class="badge-ok">Selesai</span>' : `<span class="badge-no">${escapeHtml(r.status)}</span>`)
+        : '-';
+      const belumTeks = r.belum || (String(r.status).toLowerCase() !== 'selesai' ? r.alasan : '') || '-';
+
+      return `<tr>
+        <td>${i + 1}</td>
+        <td><b>${escapeHtml(r.namaGuru)}</b></td>
+        <td>${escapeHtml(r.kodeGuru)}</td>
+        <td>${escapeHtml(r.mapel)}</td>
+        <td>${escapeHtml(r.kelas)}</td>
+        <td>${badge}</td>
+        <td>${escapeHtml(belumTeks)}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  async function loadRekapData() {
+    rekapSummary.textContent = 'Memuat data rekapan…';
+    try {
+      const res = await jsonpRequest({ action: 'rekap' });
+      if (res && res.success && Array.isArray(res.rows)) {
+        rekapRows = res.rows.map(normalizeRekapRow).reverse();
+        renderRekapTable();
+        return;
+      }
+    } catch (_) {}
+
+    try {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(INPUT_SHEET_NAME)}&_=${Date.now()}`;
+      const resp = await fetch(url, { cache: 'no-store' });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const rows = parseCSVRows(await resp.text());
+      rekapRows = mapCsvRowsByHeader(rows).reverse();
+      renderRekapTable();
+    } catch (_) {
+      rekapSummary.textContent = 'Gagal memuat data rekapan.';
+      rekapTbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#991b1b;padding:18px">Gagal memuat sheet "${INPUT_SHEET_NAME}". Pastikan sheet sudah dibagikan atau action=rekap aktif di Code.gs.</td></tr>`;
+    }
+  }
+
+  function setRekapMode(mode) {
+    rekapMode = mode;
+    const isUst = mode === 'ust';
+    btnModeAll.classList.toggle('active', !isUst);
+    btnModeUst.classList.toggle('active', isUst);
+    rekapFilterWrap.classList.toggle('hidden', !isUst);
+    if (isUst) {
+      rekapGuruFilter.focus();
+    } else {
+      rekapGuruFilter.value = '';
+      rekapGuruSuggestions.classList.add('hidden');
+    }
+    renderRekapTable();
+    syncClearButtons();
+  }
+
+  btnModeAll.addEventListener('click', () => setRekapMode('all'));
+  btnModeUst.addEventListener('click', () => setRekapMode('ust'));
+  document.getElementById('btnRefreshRekap').addEventListener('click', loadRekapData);
+  document.getElementById('btnPrintRekap').addEventListener('click', () => window.print());
+
+  document.getElementById('btnExportExcel').addEventListener('click', () => {
+    const filtered = getFilteredRekapRows();
+    if (!filtered.length) {
+      alert('Tidak ada data untuk diekspor.');
+      return;
+    }
+    const filterName = (rekapMode === 'ust' && rekapGuruFilter.value.trim())
+      ? rekapGuruFilter.value.trim()
+      : 'Semua Ustadz-Ustadzah';
+
+    const rowsHtml = filtered.map((r, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${escapeHtml(r.namaGuru)}</td>
+        <td>${escapeHtml(r.kodeGuru)}</td>
+        <td>${escapeHtml(r.mapel)}</td>
+        <td>${escapeHtml(r.kelas)}</td>
+        <td>${escapeHtml(r.status)}</td>
+        <td>${escapeHtml(r.belum || r.alasan || '-')}</td>
+      </tr>
+    `).join('');
+
+    const xlsHtml = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office"
+            xmlns:x="urn:schemas-microsoft-com:office:excel"
+            xmlns="http://www.w3.org/TR/REC-html40">
+      <head><meta charset="utf-8"></head>
+      <body>
+        <h3>Rekap Materi Ajar - Ma'had Al Islam Darussalam</h3>
+        <p>Filter: ${escapeHtml(filterName)}</p>
+        <table border="1">
+          <thead>
+            <tr>
+              <th>No</th><th>Nama Guru</th><th>Kode</th><th>Mata Pelajaran</th>
+              <th>Kelas</th><th>Status</th><th>Materi Belum Selesai</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </body>
+      </html>
+    `;
+
+    const blob = new Blob([xlsHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const safeSlug = filterName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    a.href = url;
+    a.download = `rekap-materi-${safeSlug || 'semua'}-${new Date().toLocaleDateString('en-CA')}.xls`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  function syncByNama(namaVal, targetNameEl, targetKodeEl) {
+    const found = dataUst.find(item => item.nama.toLowerCase() === namaVal.trim().toLowerCase());
+    if (found && found.kode) {
+      targetKodeEl.value = found.kode;
+      homeGuruInput.value = found.nama;
+      homeKodeInput.value = found.kode;
+      guruInput.value = found.nama;
+      kodeInput.value = found.kode;
+      syncClearButtons();
+    }
+  }
+
+  function syncByKode(kodeVal, targetNameEl, targetKodeEl) {
+    const found = dataUst.find(item => item.kode.toLowerCase() === kodeVal.trim().toLowerCase());
+    if (found) {
+      targetNameEl.value = found.nama;
+      homeGuruInput.value = found.nama;
+      homeKodeInput.value = found.kode;
+      guruInput.value = found.nama;
+      kodeInput.value = found.kode;
+      syncClearButtons();
+    }
+  }
+
+  function attachNamaAutocomplete(inputEl, boxEl, pairedKodeEl, options = {}) {
+    const { goToFormOnPick = false, filterRekapOnPick = false } = options;
+    function render(query) {
+      const q = query.trim().toLowerCase();
+      if (q.length < 2) {
+        boxEl.classList.add('hidden');
+        boxEl.innerHTML = '';
+        return;
+      }
+      const matches = dataUst.filter(item => item.nama.toLowerCase().includes(q)).slice(0, 12);
+      boxEl.innerHTML = '';
+      if (matches.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'suggestion-empty';
+        empty.textContent = 'Nama tidak ada di kolom B. Anda tetap bisa mengetik manual.';
+        boxEl.appendChild(empty);
+      } else {
+        matches.forEach(item => {
+          const el = document.createElement('div');
+          el.className = 'suggestion-item';
+          el.setAttribute('role', 'option');
+          el.innerHTML = `<span>${escapeHtml(item.nama)}</span><span class="kode-pill">${escapeHtml(item.kode || '-')}</span>`;
+          el.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            inputEl.value = item.nama;
+            if (pairedKodeEl && item.kode) pairedKodeEl.value = item.kode;
+            if (!filterRekapOnPick) {
+              homeGuruInput.value = item.nama;
+              guruInput.value = item.nama;
+              if (item.kode) {
+                homeKodeInput.value = item.kode;
+                kodeInput.value = item.kode;
+              }
+            }
+            boxEl.classList.add('hidden');
+            syncClearButtons();
+            if (goToFormOnPick) openApp('input');
+            if (filterRekapOnPick) renderRekapTable();
+          });
+          boxEl.appendChild(el);
+        });
+      }
+      boxEl.classList.remove('hidden');
+    }
+
+    inputEl.addEventListener('input', () => {
+      syncClearButtons();
+      render(inputEl.value);
+      if (filterRekapOnPick) {
+        renderRekapTable();
+      } else if (pairedKodeEl) {
+        syncByNama(inputEl.value, inputEl, pairedKodeEl);
+      }
+    });
+    inputEl.addEventListener('focus', () => {
+      syncClearButtons();
+      if (inputEl.value.trim().length >= 2) render(inputEl.value);
+    });
+  }
+
+  function attachKodeAutocomplete(inputEl, boxEl, pairedNamaEl, goToFormOnPick = false) {
+    function render(query) {
+      const q = query.trim().toLowerCase();
+      if (q.length < 1) {
+        boxEl.classList.add('hidden');
+        boxEl.innerHTML = '';
+        return;
+      }
+      const matches = dataUst.filter(item => item.kode.toLowerCase().includes(q)).slice(0, 12);
+      boxEl.innerHTML = '';
+      if (matches.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'suggestion-empty';
+        empty.textContent = 'Kode tidak ditemukan di kolom C.';
+        boxEl.appendChild(empty);
+      } else {
+        matches.forEach(item => {
+          const el = document.createElement('div');
+          el.className = 'suggestion-item';
+          el.setAttribute('role', 'option');
+          el.innerHTML = `<span class="kode-pill">${escapeHtml(item.kode)}</span><span>${escapeHtml(item.nama)}</span>`;
+          el.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            inputEl.value = item.kode;
+            pairedNamaEl.value = item.nama;
+            homeKodeInput.value = item.kode;
+            kodeInput.value = item.kode;
+            homeGuruInput.value = item.nama;
+            guruInput.value = item.nama;
+            boxEl.classList.add('hidden');
+            syncClearButtons();
+            if (goToFormOnPick) openApp('input');
+          });
+          boxEl.appendChild(el);
+        });
+      }
+      boxEl.classList.remove('hidden');
+    }
+
+    inputEl.addEventListener('input', () => {
+      syncClearButtons();
+      render(inputEl.value);
+      syncByKode(inputEl.value, pairedNamaEl, inputEl);
+    });
+    inputEl.addEventListener('focus', () => {
+      syncClearButtons();
+      if (inputEl.value.trim().length >= 1) render(inputEl.value);
+    });
+  }
+
+  attachNamaAutocomplete(homeGuruInput, homeGuruSuggestions, homeKodeInput, { goToFormOnPick: true });
+  attachKodeAutocomplete(homeKodeInput, homeKodeSuggestions, homeGuruInput, true);
+  attachNamaAutocomplete(guruInput, guruSuggestions, kodeInput, { goToFormOnPick: false });
+  attachKodeAutocomplete(kodeInput, kodeSuggestions, guruInput, false);
+  attachNamaAutocomplete(rekapGuruFilter, rekapGuruSuggestions, null, { filterRekapOnPick: true });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.autocomplete-wrap')) {
+      homeGuruSuggestions.classList.add('hidden');
+      homeKodeSuggestions.classList.add('hidden');
+      guruSuggestions.classList.add('hidden');
+      kodeSuggestions.classList.add('hidden');
+      rekapGuruSuggestions.classList.add('hidden');
+    }
+  });
+
+  function updateStatusFields() {
+    const no = statusSelect.value === 'Tidak Selesai';
+    alasanWrap.classList.toggle('hidden', !no);
+    belumWrap.classList.toggle('hidden', !no);
+    alasan.required = no;
+  }
+  statusSelect.addEventListener('change', updateStatusFields);
+
+  function showMessage(text, type) {
+    msg.textContent = text;
+    msg.className = 'status show ' + type;
+  }
+
+  form.addEventListener('reset', () => {
+    setTimeout(() => {
+      document.getElementById('tanggal').value = new Date().toLocaleDateString('en-CA');
+      updateStatusFields();
+      guruSuggestions.classList.add('hidden');
+      kodeSuggestions.classList.add('hidden');
+      msg.className = 'status';
+      syncClearButtons();
+    }, 0);
+  });
+
+  function sendToAppsScript(data) {
+    return jsonpRequest({ ...data, action: 'submit' });
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+
+    let namaFinal = form.elements.namaGuru.value.trim();
+    const kodeFinal = form.elements.kodeGuru.value.trim();
+    if (!namaFinal && kodeFinal) {
+      const match = dataUst.find(item => item.kode.toLowerCase() === kodeFinal.toLowerCase());
+      namaFinal = match ? match.nama : `Kode ${kodeFinal}`;
+    }
+
+    const data = {
+      tanggal: form.elements.tanggal.value,
+      namaGuru: namaFinal,
+      kodeGuru: kodeFinal,
+      kelasJenjang: form.elements.kelasJenjang.value.trim(),
+      mataPelajaran: form.elements.mataPelajaran.value.trim(),
+      jamPelajaran: form.elements.jamPelajaran.value.trim(),
+      babMateri: form.elements.babMateri.value.trim(),
+      status: form.elements.status.value,
+      alasan: form.elements.alasan.value.trim(),
+      materiBelumSelesai: form.elements.materiBelumSelesai.value.trim(),
+      rencanaTindakLanjut: form.elements.rencanaTindakLanjut.value.trim(),
+      waktuInput: new Date().toISOString(),
+      idPengiriman: (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : ('laporan-' + Date.now() + '-' + Math.random().toString(36).slice(2))
+    };
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Mengirim…';
+    showMessage('Menghubungi Google Sheets…', 'info');
+    try {
+      const result = await sendToAppsScript(data);
+      if (!result || result.success !== true) {
+        throw new Error(result && result.message ? result.message : 'Server tidak mengonfirmasi penyimpanan.');
+      }
+      showMessage((result.duplicate ? 'Laporan ini sudah pernah tersimpan. ' : 'Berhasil! ') + result.message + (result.row ? ' (Baris ' + result.row + ')' : ''), 'ok');
+      form.reset();
+    } catch (err) {
+      showMessage('BELUM TERSIMPAN: ' + err.message + ' Pastikan Code.gs terbaru sudah di-deploy sebagai New version pada deployment yang sama.', 'err');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Kirim Laporan';
+    }
+  });
+
+  window.addEventListener('resize', syncClearButtons);
+  syncClearButtons();
+  loadAllMasterData();
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW gagal:', err)));
+  }
+</script>
+</body>
+</html>
