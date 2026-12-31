@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14532d">
   <meta name="description" content="Aplikasi input dan rekap materi ajar Ma'had Al Islam Darul Falah, Sragen">
-  <link rel="manifest" href="manifest.json?v=14">
-  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=14">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=14">
-  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=14">
-  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=14">
-  <link rel="apple-touch-icon" href="./favicon.png?v=14">
+  <link rel="manifest" href="manifest.json?v=15">
+  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=15">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=15">
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=15">
+  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=15">
+  <link rel="apple-touch-icon" href="./favicon.png?v=15">
   <title>Rekap Materi Ajar | Ma'had Al Islam Darul Falah</title>
   <style>
     :root {
@@ -343,7 +343,7 @@
       border: 1px solid #cbd5cc;
       border-radius: 12px;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
-      max-height: 220px;
+      max-height: 240px;
       overflow-y: auto;
       z-index: 70;
     }
@@ -365,6 +365,7 @@
       color: #0f172a;
       padding: 2px 7px;
       border-radius: 999px;
+      white-space: nowrap;
     }
     .suggestion-empty { padding: 10px 12px; font-size: 13px; color: var(--muted); }
 
@@ -466,7 +467,7 @@
     </div>
 
     <div class="landing-footer-actions">
-      <a class="btn-pill btn-admin" href="https://docs.google.com/spreadsheets/d/1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0/edit?pli=1&gid=1880272606#gid=1880272606" target="_blank" rel="noopener">🔒 Buka Sheets</a>
+      <a class="btn-pill btn-admin" href="https://docs.google.com/spreadsheets/d/1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0" target="_blank" rel="noopener">🔒 Buka Sheets</a>
       <button type="button" class="btn-pill btn-install" id="btnInstallApp">📲 Install Android</button>
       <button type="button" class="btn-pill btn-wa" id="btnShareWa">💬 Share WhatsApp</button>
     </div>
@@ -628,9 +629,9 @@
 
       <div class="linkbox">
         Database Google Sheets:
-        <a href="https://docs.google.com/spreadsheets/d/1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0/edit?pli=1&gid=1880272606#gid=1880272606" target="_blank" rel="noopener">Buka Spreadsheet Rekap Materi Ajar Darul Falah</a>
+        <a href="https://docs.google.com/spreadsheets/d/1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0" target="_blank" rel="noopener">Buka Spreadsheet Rekap Materi Ajar Darul Falah</a>
         ·
-        <a href="https://docs.google.com/spreadsheets/d/1LST0Et__MaFEgTMeXWT8XC16hYJAdsN0gPZqyWIGKAI/edit?gid=657401695#gid=657401695" target="_blank" rel="noopener">Silabus 1 Tahun</a>
+        <a href="https://docs.google.com/spreadsheets/d/1LST0Et__MaFEgTMeXWT8XC16hYJAdsN0gPZqyWIGKAI" target="_blank" rel="noopener">Silabus 1 Tahun</a>
       </div>
     </section>
 
@@ -658,7 +659,7 @@
 
       <div class="rekap-meta">
         <span id="rekapSummary">Memuat data rekapan…</span>
-        <a href="https://docs.google.com/spreadsheets/d/1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0/edit?pli=1&gid=1880272606#gid=1880272606" target="_blank" rel="noopener">Buka di Google Sheets ↗</a>
+        <a href="https://docs.google.com/spreadsheets/d/1-wMlG3tqD7CUakvUHiSsCXns__BC2-_FBbymx8E8eA0" target="_blank" rel="noopener">Buka di Google Sheets ↗</a>
       </div>
 
       <div class="table-wrap">
@@ -709,9 +710,9 @@
   ];
 
   const CACHE_KEYS = {
-    ust: 'darulfalah_ust_v9',
-    pkj: 'darulfalah_pkj_v9',
-    silabus: 'darulfalah_silabus_v9'
+    ust: 'darulfalah_ust_v10',
+    pkj: 'darulfalah_pkj_v10',
+    silabus: 'darulfalah_silabus_v10'
   };
 
   const landingScreen = document.getElementById('landingScreen');
@@ -786,6 +787,18 @@
       .replace(/[^a-z0-9\s]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
+  }
+
+  function normalizeMapelKey(s) {
+    return normalizeKey(s)
+      .replace(/\bbukhari\b/g, 'bukhori')
+      .replace(/\bhadits\b/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function normalizeKode(k) {
+    return String(k || '').replace(/\s+/g, '').trim().toLowerCase();
   }
 
   function looksLikeKelas(val) {
@@ -943,34 +956,39 @@
 
   function filterAndPopulateSilabus() {
     const kelasVal = normalizeKey(kelasSelect.value);
-    const mapelVal = normalizeKey(mapelSelect.value);
+    const mapelVal = normalizeMapelKey(mapelSelect.value);
+
     if (!silabusRecords.length) {
-      populateSelect(materiSilabusSelect, [], '-- Silabus kosong; pilih Custom di bawah --', true);
+      populateSelect(materiSilabusSelect, [], '-- Silabus kosong; pilih Custom --', true);
+      silabusHint.textContent = 'Data silabus belum termuat. Silakan pilih Custom.';
       return;
     }
 
-    let matches = silabusRecords.filter(r => {
-      const okKelas = !kelasVal || r.kelasNorm === kelasVal || r.kelasNorm.includes(kelasVal) || kelasVal.includes(r.kelasNorm);
-      const okMapel = !mapelVal || r.mapelNorm === mapelVal || r.mapelNorm.includes(mapelVal) || mapelVal.includes(r.mapelNorm);
+    const matches = silabusRecords.filter(r => {
+      const rKelas = r.kelasNorm;
+      const rMapel = normalizeMapelKey(r.mapel);
+      const okKelas = !kelasVal || rKelas === kelasVal || rKelas.includes(kelasVal) || kelasVal.includes(rKelas);
+      const okMapel = !mapelVal || rMapel === mapelVal || rMapel.includes(mapelVal) || mapelVal.includes(rMapel);
       return okKelas && okMapel;
     });
-
-    if (!matches.length && kelasVal) {
-      matches = silabusRecords.filter(r => r.kelasNorm === kelasVal || r.kelasNorm.includes(kelasVal) || kelasVal.includes(r.kelasNorm));
-    }
 
     const labelInfo = [getKelasGabungan(), mapelSelect.value].filter(Boolean).join(' · ');
     if (matches.length) {
       populateSelect(
         materiSilabusSelect,
         matches.map(r => r.materi),
-        labelInfo ? `-- Pilih materi (${labelInfo}) --` : '-- Pilih materi silabus --',
+        `-- Pilih materi (${labelInfo}) --`,
         true
       );
-      silabusHint.textContent = `${matches.length} materi cocok untuk ${labelInfo || 'semua kelas & mapel'}.`;
+      silabusHint.textContent = `${matches.length} materi ditemukan untuk ${labelInfo}.`;
     } else {
-      populateSelect(materiSilabusSelect, silabusRecords.map(r => r.raw), '-- Tidak ada padanan; pilih Custom di bawah --', true);
-      silabusHint.textContent = `Belum ada baris silabus persis untuk "${labelInfo || '-'}". Anda bisa pilih Custom.`;
+      populateSelect(
+        materiSilabusSelect,
+        [],
+        `-- Tidak ada di silabus (${labelInfo || 'pilih Custom'}) --`,
+        true
+      );
+      silabusHint.textContent = `Tidak ada baris silabus untuk "${labelInfo}". Silakan pilih Custom / Tulis Sendiri atau lampirkan foto.`;
     }
   }
 
@@ -1255,7 +1273,7 @@
     function render(q) {
       const query = q.trim().toLowerCase();
       if (query.length < 2) { boxEl.classList.add('hidden'); return; }
-      const matches = dataUst.filter(u => u.nama.toLowerCase().includes(query)).slice(0, 12);
+      const matches = dataUst.filter(u => u.nama.toLowerCase().includes(query)).slice(0, 20);
       boxEl.innerHTML = matches.length ? matches.map(u => `<div class="suggestion-item" data-nama="${escapeHtml(u.nama)}" data-kode="${escapeHtml(u.kode)}"><span>${escapeHtml(u.nama)}</span><span class="kode-pill">${escapeHtml(u.kode || '-')}</span></div>`).join('') : '<div class="suggestion-empty">Tidak ditemukan.</div>';
       boxEl.querySelectorAll('.suggestion-item').forEach(el => {
         el.addEventListener('mousedown', (e) => {
@@ -1276,15 +1294,25 @@
 
   function attachKodeAutocomplete(inputEl, boxEl, pairedNamaEl, goToFormOnPick = false) {
     function render(q) {
-      const query = q.trim().toLowerCase();
+      const query = normalizeKode(q);
       if (query.length < 1) { boxEl.classList.add('hidden'); return; }
-      const matches = dataUst.filter(u => u.kode.toLowerCase().includes(query)).slice(0, 12);
-      boxEl.innerHTML = matches.length ? matches.map(u => `<div class="suggestion-item" data-nama="${escapeHtml(u.nama)}" data-kode="${escapeHtml(u.kode)}"><span class="kode-pill">${escapeHtml(u.kode)}</span><span>${escapeHtml(u.nama)}</span></div>`).join('') : '<div class="suggestion-empty">Kode tidak ditemukan.</div>';
+      const startsWith = [];
+      const includesOnly = [];
+      for (const u of dataUst) {
+        const kodeNorm = normalizeKode(u.kode);
+        if (!kodeNorm) continue;
+        if (kodeNorm.startsWith(query)) startsWith.push(u);
+        else if (kodeNorm.includes(query)) includesOnly.push(u);
+      }
+      const matches = [...startsWith, ...includesOnly].slice(0, 30);
+      boxEl.innerHTML = matches.length
+        ? matches.map(u => `<div class="suggestion-item" data-nama="${escapeHtml(u.nama)}" data-kode="${escapeHtml(u.kode)}"><span class="kode-pill">${escapeHtml(u.kode)}</span><span>${escapeHtml(u.nama)}</span></div>`).join('')
+        : '<div class="suggestion-empty">Kode tidak ditemukan.</div>';
       boxEl.querySelectorAll('.suggestion-item').forEach(el => {
         el.addEventListener('mousedown', (e) => {
           e.preventDefault();
           inputEl.value = el.dataset.kode;
-          pairedNamaEl.value = el.dataset.nama;
+          if (pairedNamaEl) pairedNamaEl.value = el.dataset.nama;
           boxEl.classList.add('hidden');
           syncClearButtons();
           if (goToFormOnPick) openApp('input');
