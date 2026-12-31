@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Rekap Materi Ajar Darussalam",
+  "name": "Rekap Materi Ajar Darul Falah",
   "short_name": "Rekap Ajar",
-  "description": "Aplikasi input laporan materi ajar Ma'had Al-Islam Darussalam",
+  "description": "Aplikasi input dan rekap materi ajar Ma'had Al Islam Darul Falah Sragen",
   "lang": "id-ID",
   "start_url": "./index.html",
   "scope": "./",
