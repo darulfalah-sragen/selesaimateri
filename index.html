@@ -812,9 +812,10 @@
   document.getElementById('btnInstallApp').onclick = async () => {
     if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
   };
-  document.getElementById('btnShareWa').onclick = () => {
-    window.open('https://wa.me/?text=' + encodeURIComponent(location.href), '_blank', 'noopener');
-  };
+document.getElementById('btnShareWa').onclick = () => {
+  const cleanUrl = location.origin + location.pathname.replace(/\/index\.html?$/i, '/');
+  window.open('https://wa.me/?text=' + encodeURIComponent(cleanUrl), '_blank', 'noopener');
+};
 
   loadMasterData();
 </script>
