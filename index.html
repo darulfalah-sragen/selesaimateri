@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14532d">
   <meta name="description" content="Aplikasi input dan rekap materi ajar Ma'had Al Islam Darul Falah, Sragen">
-  <link rel="manifest" href="manifest.json?v=21">
-  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=21">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=21">
-  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=21">
-  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=21">
-  <link rel="apple-touch-icon" href="./favicon.png?v=21">
+  <link rel="manifest" href="manifest.json?v=22">
+  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=22">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=22">
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=22">
+  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=22">
+  <link rel="apple-touch-icon" href="./favicon.png?v=22">
   <title>Rekap Materi Ajar | Ma'had Al Islam Darul Falah</title>
   <style>
     :root {
@@ -479,6 +479,19 @@
   let fotoData = { code: '', name: '', base64: '' };
   tanggalLaporanInput.value = new Date().toLocaleDateString('en-CA');
 
+  const pad2 = (n) => String(n).padStart(2, '0');
+  function formatLocalTimestamp(d = new Date()) {
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+  }
+  function formatDisplayDateTime(val) {
+    if (!val) return '';
+    const s = String(val).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const d = new Date(s);
+    if (Number.isNaN(d.getTime())) return s;
+    return `${d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  }
+
   const escapeHtml = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const normalizeKode = (k) => String(k || '').replace(/\s+/g, '').trim().toLowerCase();
   const stripRombel = (kelas) => String(kelas || '')
@@ -728,7 +741,6 @@
     if (!e.target.closest('.autocomplete-wrap')) document.querySelectorAll('.suggestions').forEach(s => s.classList.add('hidden'));
   });
 
-  // --- Kamera & Kompresi Foto untuk Mode Custom ---
   function resetFoto() {
     fotoData = { code: '', name: '', base64: '' };
     fotoInput.value = '';
@@ -788,32 +800,15 @@
     });
   }
 
-  // --- Speak to Text (Web Speech API) untuk Semua Kolom Uraian ---
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   const voiceButtons = [...document.querySelectorAll('.btn-voice[data-voice-target]')];
-  let activeRecognition = null;
-  let activeButton = null;
-  let activeTargetId = '';
-  let activeStatusId = '';
-  let activeBaseText = '';
+  let activeRecognition = null, activeButton = null, activeTargetId = '', activeStatusId = '', activeBaseText = '';
 
   function stopActiveVoice(finalMsg = 'Dikte selesai. Kamu bisa mengedit teks jika perlu.') {
-    if (activeRecognition) {
-      try { activeRecognition.stop(); } catch (_) {}
-    }
-    if (activeButton) {
-      activeButton.classList.remove('recording');
-      activeButton.textContent = '🎤 Speak to Text';
-    }
-    if (activeStatusId) {
-      const st = document.getElementById(activeStatusId);
-      if (st) st.textContent = finalMsg;
-    }
-    activeRecognition = null;
-    activeButton = null;
-    activeTargetId = '';
-    activeStatusId = '';
-    activeBaseText = '';
+    if (activeRecognition) { try { activeRecognition.stop(); } catch (_) {} }
+    if (activeButton) { activeButton.classList.remove('recording'); activeButton.textContent = '🎤 Speak to Text'; }
+    if (activeStatusId) { const st = document.getElementById(activeStatusId); if (st) st.textContent = finalMsg; }
+    activeRecognition = null; activeButton = null; activeTargetId = ''; activeStatusId = ''; activeBaseText = '';
   }
 
   if (SpeechRecognition) {
@@ -824,29 +819,15 @@
         const targetEl = document.getElementById(targetId);
         const statusEl = document.getElementById(statusId);
         if (!targetEl) return;
-
-        if (activeButton === btn) {
-          stopActiveVoice();
-          return;
-        }
+        if (activeButton === btn) { stopActiveVoice(); return; }
         stopActiveVoice();
 
         const rec = new SpeechRecognition();
-        rec.lang = 'id-ID';
-        rec.interimResults = true;
-        rec.continuous = true;
-
-        activeRecognition = rec;
-        activeButton = btn;
-        activeTargetId = targetId;
-        activeStatusId = statusId;
+        rec.lang = 'id-ID'; rec.interimResults = true; rec.continuous = true;
+        activeRecognition = rec; activeButton = btn; activeTargetId = targetId; activeStatusId = statusId;
         activeBaseText = targetEl.value.trim();
 
-        rec.onstart = () => {
-          btn.classList.add('recording');
-          btn.textContent = '⏹ Stop Dikte';
-          if (statusEl) statusEl.textContent = 'Mendengarkan… silakan ucapkan kalimatnya.';
-        };
+        rec.onstart = () => { btn.classList.add('recording'); btn.textContent = '⏹ Stop Dikte'; if (statusEl) statusEl.textContent = 'Mendengarkan… silakan ucapkan kalimatnya.'; };
         rec.onresult = (event) => {
           const el = document.getElementById(activeTargetId);
           if (!el) return;
@@ -856,19 +837,15 @@
             if (event.results[i].isFinal) finalChunk += txt + ' ';
             else interimChunk += txt;
           }
-          if (finalChunk.trim()) {
-            activeBaseText = (activeBaseText ? activeBaseText + ' ' : '') + finalChunk.trim();
-          }
+          if (finalChunk.trim()) activeBaseText = (activeBaseText ? activeBaseText + ' ' : '') + finalChunk.trim();
           el.value = (activeBaseText + (interimChunk ? ' ' + interimChunk : '')).trim();
         };
         rec.onerror = (e) => {
-          if (statusEl) statusEl.textContent = 'Kendala mikrofon: ' + (e.error || 'tidak diizinkan');
-          stopActiveVoice(statusEl ? statusEl.textContent : undefined);
+          const m = 'Kendala mikrofon: ' + (e.error || 'tidak diizinkan');
+          if (statusEl) statusEl.textContent = m;
+          stopActiveVoice(m);
         };
-        rec.onend = () => {
-          if (activeButton === btn) stopActiveVoice();
-        };
-
+        rec.onend = () => { if (activeButton === btn) stopActiveVoice(); };
         rec.start();
       });
     });
@@ -907,8 +884,12 @@
       }
       return '';
     };
+    const rawWaktu = pick(['waktuinput', 'timestamp']);
+    const rawTanggal = pick(['tanggallaporan', 'tanggalkbm', 'tanggal laporan', 'tanggal']);
+    const tanggalTampil = rawWaktu ? formatDisplayDateTime(rawWaktu) : formatDisplayDateTime(rawTanggal);
+
     return {
-      tanggalLaporan: pick(['tanggallaporan', 'tanggalkbm', 'tanggal laporan', 'tanggal']),
+      tanggalLaporan: tanggalTampil,
       namaGuru: pick(['namaguru', 'nama guru', 'guru', 'nama ust/ah', 'nama']),
       kodeGuru: pick(['kodeguru', 'kode guru', 'kode']),
       mapel: pick(['matapelajaran', 'mata pelajaran', 'mapel', 'pelajaran']),
@@ -971,6 +952,8 @@
     if (!form.reportValidity()) return;
     stopActiveVoice();
 
+    const now = new Date();
+    const localTime = formatLocalTimestamp(now);
     const isCustom = materiSilabusSelect.value === CUSTOM_VALUE;
     const customText = materiCustomTextarea.value.trim();
     const materiGabungan = isCustom
@@ -997,7 +980,7 @@
       materiBelumDisampaikan: materiBelumTextarea.value.trim(),
       alasan: alasan.value.trim(),
       rencanaTindakLanjut: document.getElementById('tindakLanjut').value.trim(),
-      waktuInput: new Date().toISOString(),
+      waktuInput: localTime,
       idPengiriman: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('laporan-' + Date.now())
     };
 
@@ -1011,7 +994,7 @@
         body: new URLSearchParams(payload).toString()
       });
       msg.className = 'status show ok';
-      msg.textContent = `Laporan terkirim ke "${TARGET_SHEET_NAME}"${fotoData.code ? ` (Kode Foto: ${fotoData.code})` : ''}.`;
+      msg.textContent = `Laporan terkirim (${localTime}) ke "${TARGET_SHEET_NAME}"${fotoData.code ? ` · Kode Foto: ${fotoData.code}` : ''}.`;
       form.reset();
       resetFoto();
       tanggalLaporanInput.value = new Date().toLocaleDateString('en-CA');
