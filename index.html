@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14532d">
   <meta name="description" content="Aplikasi input dan rekap materi ajar Ma'had Al Islam Darul Falah, Sragen">
-  <link rel="manifest" href="manifest.json?v=20">
-  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=20">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=20">
-  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=20">
-  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=20">
-  <link rel="apple-touch-icon" href="./favicon.png?v=20">
+  <link rel="manifest" href="manifest.json?v=21">
+  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=21">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=21">
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=21">
+  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=21">
+  <link rel="apple-touch-icon" href="./favicon.png?v=21">
   <title>Rekap Materi Ajar | Ma'had Al Islam Darul Falah</title>
   <style>
     :root {
@@ -322,8 +322,12 @@
             <span class="hint" id="silabusHint">Difilter berdasarkan Kelas &amp; Mata Pelajaran (rombel/bagian diabaikan).</span>
 
             <div id="materiCustomWrap" class="hidden" style="margin-top:8px">
-              <label for="materiCustom">Materi Custom (Tulis Sendiri)</label>
-              <textarea id="materiCustom" name="materiCustom" placeholder="Judul bab/kitab atau catatan buku ajar…"></textarea>
+              <div class="label-row">
+                <label for="materiCustom">Materi Custom (Tulis Sendiri)</label>
+                <button type="button" class="btn-voice" data-voice-target="materiCustom" data-voice-status="voiceCustomStatus">🎤 Speak to Text</button>
+              </div>
+              <textarea id="materiCustom" name="materiCustom" placeholder="Judul bab/kitab atau catatan buku ajar (boleh dikte suara)…"></textarea>
+              <span class="hint" id="voiceCustomStatus">Bahasa Indonesia (id-ID). Tekan tombol untuk mulai/berhenti merekam suara.</span>
 
               <div class="camera-box">
                 <div class="camera-actions">
@@ -341,20 +345,28 @@
           <div class="field wide">
             <div class="label-row">
               <label for="materiBelumDisampaikan">Materi yang belum disampaikan *</label>
-              <button type="button" class="btn-voice" id="btnVoiceBelum">🎤 Speak to Text</button>
+              <button type="button" class="btn-voice" data-voice-target="materiBelumDisampaikan" data-voice-status="voiceBelumStatus">🎤 Speak to Text</button>
             </div>
             <textarea id="materiBelumDisampaikan" name="materiBelumDisampaikan" required placeholder="Ketik atau tekan Speak to Text untuk mendikte…"></textarea>
-            <span class="hint" id="voiceStatus">Bahasa Indonesia (id-ID). Tekan tombol untuk mulai/berhenti merekam suara.</span>
+            <span class="hint" id="voiceBelumStatus">Bahasa Indonesia (id-ID). Tekan tombol untuk mulai/berhenti merekam suara.</span>
           </div>
 
           <div class="field wide hidden" id="alasanWrap">
-            <label for="alasan">Alasan Materi Tidak Selesai *</label>
-            <textarea id="alasan" name="alasan"></textarea>
+            <div class="label-row">
+              <label for="alasan">Keterangan / Sebab / Alasan Materi Tidak Selesai *</label>
+              <button type="button" class="btn-voice" data-voice-target="alasan" data-voice-status="voiceAlasanStatus">🎤 Speak to Text</button>
+            </div>
+            <textarea id="alasan" name="alasan" placeholder="Ketik atau tekan Speak to Text untuk mendikte alasan…"></textarea>
+            <span class="hint" id="voiceAlasanStatus">Bahasa Indonesia (id-ID). Tekan tombol untuk mulai/berhenti merekam suara.</span>
           </div>
 
           <div class="field wide">
-            <label for="tindakLanjut">Rencana Tindak Lanjut</label>
-            <textarea id="tindakLanjut" name="rencanaTindakLanjut"></textarea>
+            <div class="label-row">
+              <label for="tindakLanjut">Rencana Tindak Lanjut</label>
+              <button type="button" class="btn-voice" data-voice-target="tindakLanjut" data-voice-status="voiceTindakStatus">🎤 Speak to Text</button>
+            </div>
+            <textarea id="tindakLanjut" name="rencanaTindakLanjut" placeholder="Ketik atau tekan Speak to Text untuk mendikte rencana tindak lanjut…"></textarea>
+            <span class="hint" id="voiceTindakStatus">Bahasa Indonesia (id-ID). Tekan tombol untuk mulai/berhenti merekam suara.</span>
           </div>
         </div>
 
@@ -462,9 +474,6 @@
   const fotoStatus = document.getElementById('fotoStatus');
   const fotoCodeBadge = document.getElementById('fotoCodeBadge');
   const fotoPreview = document.getElementById('fotoPreview');
-
-  const btnVoiceBelum = document.getElementById('btnVoiceBelum');
-  const voiceStatus = document.getElementById('voiceStatus');
 
   let dataUst = [], pkjKelas = [], pkjMapel = [], silabusRecords = [], rekapRows = [], rekapMode = 'all', deferredPrompt = null;
   let fotoData = { code: '', name: '', base64: '' };
@@ -779,54 +788,96 @@
     });
   }
 
-  // --- Speak to Text (Web Speech API) untuk Materi yang Belum Disampaikan ---
+  // --- Speak to Text (Web Speech API) untuk Semua Kolom Uraian ---
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let recognition = null;
-  let isRecording = false;
+  const voiceButtons = [...document.querySelectorAll('.btn-voice[data-voice-target]')];
+  let activeRecognition = null;
+  let activeButton = null;
+  let activeTargetId = '';
+  let activeStatusId = '';
+  let activeBaseText = '';
+
+  function stopActiveVoice(finalMsg = 'Dikte selesai. Kamu bisa mengedit teks jika perlu.') {
+    if (activeRecognition) {
+      try { activeRecognition.stop(); } catch (_) {}
+    }
+    if (activeButton) {
+      activeButton.classList.remove('recording');
+      activeButton.textContent = '🎤 Speak to Text';
+    }
+    if (activeStatusId) {
+      const st = document.getElementById(activeStatusId);
+      if (st) st.textContent = finalMsg;
+    }
+    activeRecognition = null;
+    activeButton = null;
+    activeTargetId = '';
+    activeStatusId = '';
+    activeBaseText = '';
+  }
 
   if (SpeechRecognition) {
-    recognition = new SpeechRecognition();
-    recognition.lang = 'id-ID';
-    recognition.interimResults = true;
-    recognition.continuous = true;
+    voiceButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.voiceTarget;
+        const statusId = btn.dataset.voiceStatus;
+        const targetEl = document.getElementById(targetId);
+        const statusEl = document.getElementById(statusId);
+        if (!targetEl) return;
 
-    let baseText = '';
-    recognition.onstart = () => {
-      isRecording = true;
-      baseText = materiBelumTextarea.value.trim();
-      btnVoiceBelum.classList.add('recording');
-      btnVoiceBelum.textContent = '⏹ Stop Dikte';
-      voiceStatus.textContent = 'Mendengarkan… silakan ucapkan materi yang belum disampaikan.';
-    };
-    recognition.onresult = (event) => {
-      let finalChunk = '', interimChunk = '';
-      for (let i = event.resultIndex; i < event.results.length; i++) {
-        const txt = event.results[i][0].transcript;
-        if (event.results[i].isFinal) finalChunk += txt + ' ';
-        else interimChunk += txt;
-      }
-      if (finalChunk.trim()) {
-        baseText = (baseText ? baseText + ' ' : '') + finalChunk.trim();
-      }
-      materiBelumTextarea.value = (baseText + (interimChunk ? ' ' + interimChunk : '')).trim();
-    };
-    recognition.onerror = (e) => {
-      voiceStatus.textContent = 'Kendala mikrofon: ' + (e.error || 'tidak diizinkan');
-    };
-    recognition.onend = () => {
-      isRecording = false;
-      btnVoiceBelum.classList.remove('recording');
-      btnVoiceBelum.textContent = '🎤 Speak to Text';
-      voiceStatus.textContent = 'Dikte selesai. Kamu bisa mengedit teks jika perlu.';
-    };
+        if (activeButton === btn) {
+          stopActiveVoice();
+          return;
+        }
+        stopActiveVoice();
 
-    btnVoiceBelum.addEventListener('click', () => {
-      if (isRecording) recognition.stop();
-      else recognition.start();
+        const rec = new SpeechRecognition();
+        rec.lang = 'id-ID';
+        rec.interimResults = true;
+        rec.continuous = true;
+
+        activeRecognition = rec;
+        activeButton = btn;
+        activeTargetId = targetId;
+        activeStatusId = statusId;
+        activeBaseText = targetEl.value.trim();
+
+        rec.onstart = () => {
+          btn.classList.add('recording');
+          btn.textContent = '⏹ Stop Dikte';
+          if (statusEl) statusEl.textContent = 'Mendengarkan… silakan ucapkan kalimatnya.';
+        };
+        rec.onresult = (event) => {
+          const el = document.getElementById(activeTargetId);
+          if (!el) return;
+          let finalChunk = '', interimChunk = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const txt = event.results[i][0].transcript;
+            if (event.results[i].isFinal) finalChunk += txt + ' ';
+            else interimChunk += txt;
+          }
+          if (finalChunk.trim()) {
+            activeBaseText = (activeBaseText ? activeBaseText + ' ' : '') + finalChunk.trim();
+          }
+          el.value = (activeBaseText + (interimChunk ? ' ' + interimChunk : '')).trim();
+        };
+        rec.onerror = (e) => {
+          if (statusEl) statusEl.textContent = 'Kendala mikrofon: ' + (e.error || 'tidak diizinkan');
+          stopActiveVoice(statusEl ? statusEl.textContent : undefined);
+        };
+        rec.onend = () => {
+          if (activeButton === btn) stopActiveVoice();
+        };
+
+        rec.start();
+      });
     });
   } else {
-    btnVoiceBelum.disabled = true;
-    voiceStatus.textContent = 'Browser ini belum mendukung Speak to Text (gunakan Chrome/Android terbaru).';
+    voiceButtons.forEach((btn) => {
+      btn.disabled = true;
+      const st = document.getElementById(btn.dataset.voiceStatus);
+      if (st) st.textContent = 'Browser ini belum mendukung Speak to Text (gunakan Chrome/Android terbaru).';
+    });
   }
 
   kelasSelect.addEventListener('change', filterSilabus);
@@ -918,7 +969,7 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
-    if (isRecording && recognition) recognition.stop();
+    stopActiveVoice();
 
     const isCustom = materiSilabusSelect.value === CUSTOM_VALUE;
     const customText = materiCustomTextarea.value.trim();
@@ -953,7 +1004,6 @@
     submitBtn.disabled = true; submitBtn.textContent = 'Mengirim…';
     msg.className = 'status show info'; msg.textContent = 'Menyimpan ke Google Sheets & Google Drive…';
     try {
-      // Gunakan POST agar fotoBase64 tidak terpotong batas URL GET/JSONP
       await fetch(SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
