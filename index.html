@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14532d">
   <meta name="description" content="Aplikasi input dan rekap materi ajar Ma'had Al Islam Darul Falah, Sragen">
-  <link rel="manifest" href="manifest.json?v=18">
-  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=18">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=18">
-  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=18">
-  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=18">
-  <link rel="apple-touch-icon" href="./favicon.png?v=18">
+  <link rel="manifest" href="manifest.json?v=19">
+  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=19">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=19">
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=19">
+  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=19">
+  <link rel="apple-touch-icon" href="./favicon.png?v=19">
   <title>Rekap Materi Ajar | Ma'had Al Islam Darul Falah</title>
   <style>
     :root {
@@ -381,10 +381,10 @@
   const NAMA_SHEET_NAME = 'Nama Ust/ah';
   const MAPEL_KELAS_SHEET_NAME = 'pelajaran dan kelas';
   const SILABUS_SHEET_NAME = 'Silabus Lengkap';
-  const REKAP_SHEET_NAME = 'Rekap Materi';
+  const TARGET_SHEET_NAME = 'Input Materi';
   const CUSTOM_VALUE = '__CUSTOM__';
 
-  const CACHE_KEYS = { ust: 'df_ust_v13', pkj: 'df_pkj_v13', silabus: 'df_sil_v13' };
+  const CACHE_KEYS = { ust: 'df_ust_v14', pkj: 'df_pkj_v14', silabus: 'df_sil_v14' };
 
   const landingScreen = document.getElementById('landingScreen');
   const appScreen = document.getElementById('appScreen');
@@ -700,13 +700,13 @@
       return '';
     };
     return {
-      tanggalLaporan: pick(['tanggallaporan', 'tanggal laporan', 'tanggal']),
-      namaGuru: pick(['namaguru', 'nama guru', 'nama ust/ah', 'nama']),
+      tanggalLaporan: pick(['tanggallaporan', 'tanggalkbm', 'tanggal laporan', 'tanggal']),
+      namaGuru: pick(['namaguru', 'nama guru', 'guru', 'nama ust/ah', 'nama']),
       kodeGuru: pick(['kodeguru', 'kode guru', 'kode']),
-      mapel: pick(['matapelajaran', 'mata pelajaran', 'pelajaran']),
+      mapel: pick(['matapelajaran', 'mata pelajaran', 'mapel', 'pelajaran']),
       kelas: stripRombel(pick(['kelasjenjang', 'kelas / jenjang', 'kelas'])) || 'Tanpa Kelas',
-      status: pick(['status', 'status materi']),
-      belum: pick(['materiyangbelumdisampaikan', 'materi yang belum disampaikan', 'materibelumselesai', 'alasan'])
+      status: pick(['status', 'statusmateri', 'status materi']),
+      belum: pick(['materibelumdisampaikan', 'materiyangbelumselesai', 'materiyangbelumdisampaikan', 'belum', 'alasan'])
     };
   }
 
@@ -718,7 +718,7 @@
     const map = new Map();
     filtered.forEach(r => { if (!map.has(r.kelas)) map.set(r.kelas, []); map.get(r.kelas).push(r); });
     const groups = [...map.entries()].sort((a, b) => a[0].localeCompare(b[0], 'id', { sensitivity: 'base' }));
-    rekapSummary.textContent = `Menampilkan ${filtered.length} dari ${rekapRows.length} laporan · ${groups.length} kelompok kelas`;
+    rekapSummary.textContent = `Menampilkan ${filtered.length} dari ${rekapRows.length} laporan · ${groups.length} kelompok kelas (${TARGET_SHEET_NAME})`;
     if (!filtered.length) {
       rekapTbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:18px">Tidak ada data rekapan.</td></tr>';
       return;
@@ -738,7 +738,7 @@
   async function loadRekapData() {
     rekapSummary.textContent = 'Memuat data rekapan…';
     try {
-      const res = await jsonpRequest({ action: 'rekap', sheetId: SHEET_ID, targetSheet: REKAP_SHEET_NAME });
+      const res = await jsonpRequest({ action: 'rekap', sheetId: SHEET_ID, targetSheet: TARGET_SHEET_NAME });
       if (res && res.success && Array.isArray(res.rows)) {
         rekapRows = res.rows.map(normalizeRekapRow).reverse();
         renderRekapTable();
@@ -765,7 +765,7 @@
     const payload = {
       action: 'submit',
       sheetId: SHEET_ID,
-      targetSheet: REKAP_SHEET_NAME,
+      targetSheet: TARGET_SHEET_NAME,
       tanggalLaporan: tanggalLaporanInput.value,
       namaGuru: guruInput.value.trim(),
       kodeGuru: kodeInput.value.trim(),
@@ -786,7 +786,7 @@
     try {
       const res = await jsonpRequest(payload);
       if (!res || res.success !== true) throw new Error(res?.message || 'Respon Apps Script tidak valid');
-      msg.className = 'status show ok'; msg.textContent = `Berhasil tersimpan ke "${res.sheetName || REKAP_SHEET_NAME}" (Baris ${res.row || '-'}).`;
+      msg.className = 'status show ok'; msg.textContent = `Berhasil tersimpan ke "${res.sheetName || TARGET_SHEET_NAME}" (Baris ${res.row || '-'}).`;
       form.reset(); tanggalLaporanInput.value = new Date().toLocaleDateString('en-CA');
       setTimeout(loadRekapData, 800);
     } catch (_) {
@@ -797,7 +797,7 @@
           headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
           body: new URLSearchParams(payload).toString()
         });
-        msg.className = 'status show ok'; msg.textContent = 'Laporan terkirim ke Google Sheets.';
+        msg.className = 'status show ok'; msg.textContent = `Laporan terkirim ke "${TARGET_SHEET_NAME}".`;
         form.reset(); tanggalLaporanInput.value = new Date().toLocaleDateString('en-CA');
         setTimeout(loadRekapData, 1200);
       } catch (err2) {
